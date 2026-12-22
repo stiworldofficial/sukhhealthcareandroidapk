@@ -1,44 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0A0A0D">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>ZEN G | 4K Cinema Edition</title>
+    <title>Sukh Healthcare | Kama-XXX Gold</title>
+    
+    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1592488569200804');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1592488569200804&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <!-- End Meta Pixel Code -->
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel for Royal Gold Vibe & Plus Jakarta Sans for Modern 2026 Android UI -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        lightblack: {
-                            950: '#08080B', /* True OLED Cinema Deep */
-                            900: '#0E0E13', /* Primary Surface */
-                            800: '#15151C', /* Elevated Background */
-                            700: '#1E1E27', /* Card Surface */
-                            600: '#2A2A36'  /* Hover / Border */
-                        },
-                        gold: {
-                            light: '#FFF3B0',
-                            DEFAULT: '#D4AF37',
-                            metallic: '#AA7C11',
-                            shine: '#F3E5AB'
-                        }
+                        brand: '#1A362D',
+                        brandHover: '#132821',
+                        gold: '#C5A059',
+                        bgBase: '#ffffff',
+                        lightBg: '#F8F9F5',
+                        textColor: '#333333'
                     },
                     fontFamily: {
-                        royal: ['Cinzel', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                        sans: ['Jost', 'sans-serif'],
                     }
                 }
             }
@@ -46,1642 +51,1058 @@
     </script>
 
     <style>
-        /* ==================== 1. ANDROID WEBVIEW & 4K TV/PROJECTOR ADAPTIVE ROOT ==================== */
-        :root {
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
-            --safe-left: env(safe-area-inset-left, 0px);
-            --safe-right: env(safe-area-inset-right, 0px);
-            --rail-collapsed: 78px;
-            --rail-expanded: 236px;
-        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Jost', sans-serif; -webkit-font-smoothing: antialiased; background-color: #ffffff; color: #333333; overflow-x: hidden;}
+        
+        /* Custom Scrollbar for thumbnails */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Proportional 10-Foot UI Scaling for Large Screens, 4K TVs & 300-inch Projectors (3840x2160 / 4096x2160) */
-        html {
-            height: 100%;
-            overflow: hidden;
-            font-size: 16px;
-            background-color: #08080B;
-            -webkit-tap-highlight-color: transparent;
-        }
+        /* Thumbnails */
+        .thumb-img { border: 2px solid transparent; transition: all 0.2s ease; opacity: 0.6; cursor: pointer; }
+        .thumb-img.active { border-color: #1A362D; opacity: 1; }
+        .thumb-img:hover { opacity: 1; }
 
-        @media (min-width: 1920px) {
-            html { font-size: 18px; }
-            :root { --rail-collapsed: 86px; --rail-expanded: 260px; }
-        }
+        /* Tabs */
+        .tab-btn { position: relative; color: #666; transition: all 0.3s; font-weight: 500; }
+        .tab-btn.active { color: #111; font-weight: 600; }
+        .tab-btn::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0%; height: 3px; background-color: #C5A059; transition: all 0.3s; }
+        .tab-btn.active::after { width: 100%; }
 
-        @media (min-width: 2560px) {
-            html { font-size: 22px; }
-            :root { --rail-collapsed: 100px; --rail-expanded: 300px; }
-        }
+        /* Number Input reset */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-        @media (min-width: 3400px) {
-            /* True 3840x2160 (UHD 4K) & 4096x2160 (DCI 4K) Projector Scale */
-            html { font-size: 28px; }
-            :root { --rail-collapsed: 120px; --rail-expanded: 360px; }
+        /* Modals */
+        .modal-overlay { 
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); 
+            z-index: 9999; display: flex; justify-content: center; align-items: center; 
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1rem; 
         }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .checkout-modal { 
+            background: #fff; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; 
+            border-radius: 16px; padding: 2rem; position: relative; transform: translateY(20px); 
+            transition: all 0.3s; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .modal-overlay.active .checkout-modal { transform: translateY(0); }
+        .form-input { 
+            width: 100%; padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 8px; 
+            font-size: 0.95rem; margin-top: 4px; transition: border 0.2s; outline: none;
+        }
+        .form-input:focus { border-color: #1A362D; }
+        
+        /* Star Rating Input */
+        .star-rating-input { direction: rtl; display: inline-flex; font-size: 1.5rem; }
+        .star-rating-input input { display: none; }
+        .star-rating-input label { color: #ddd; cursor: pointer; transition: color 0.2s; padding: 0 2px; }
+        .star-rating-input input:checked ~ label,
+        .star-rating-input label:hover,
+        .star-rating-input label:hover ~ label { color: #facc15; }
 
-        body {
-            background-color: #08080B;
-            color: #FFFFFF;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            height: 100%;
-            height: 100dvh;
-            width: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            overscroll-behavior: none;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+        /* FAQ Accordion */
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .faq-btn.active .faq-icon { transform: rotate(45deg); }
 
-        /* ==================== 2. 2026 LIQUID METALLIC GOLD DESIGN TOKENS ==================== */
-        .gold-shine-text {
-            background: linear-gradient(
-                90deg,
-                #BF953F 0%,
-                #FCF6BA 25%,
-                #D4AF37 50%,
-                #FBF5B7 75%,
-                #AA771C 100%
-            );
-            background-size: 200% auto;
-            color: transparent;
-            -webkit-background-clip: text;
-            background-clip: text;
-            animation: shineText 4.5s linear infinite;
+        /* Toast */
+        .toast-notification { 
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px); 
+            background: #1D1D1F; color: #FFF; padding: 12px 24px; border-radius: 8px; font-size: 0.95rem; 
+            z-index: 10000; opacity: 0; pointer-events: none; transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
         }
+        .toast-notification.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        .gold-shine-bg {
-            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 35%, #D4AF37 68%, #9A6B11 100%);
-            background-size: 200% 200%;
-            color: #08080B;
-            font-weight: 800;
-            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .gold-shine-bg:hover,
-        .gold-shine-bg:focus-visible {
-            background-position: right center;
-            box-shadow: 0 8px 34px rgba(252, 246, 186, 0.55);
-            transform: translateY(-2px) scale(1.02);
-        }
-
-        .gold-border {
-            border: 1px solid rgba(212, 175, 55, 0.28);
-        }
-
-        .glass-surface {
-            background: rgba(14, 14, 19, 0.78);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-        }
-
-        .glass-pill {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        @keyframes shineText {
-            to { background-position: 200% center; }
-        }
-
-        @keyframes tabFadeIn {
-            from { opacity: 0.25; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .tab-fade-in {
-            animation: tabFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        /* ==================== 3. ANDROID TV / GOOGLE TV / PROJECTOR D-PAD FOCUS SYSTEM ==================== */
-        .tv-focusable {
-            outline: none;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.25s ease,
-                        border-color 0.25s ease,
-                        background-color 0.25s ease;
-        }
-
-        .tv-focusable:focus-visible,
-        .tv-focusable.dpad-active {
-            outline: none;
-            border-color: #FCF6BA !important;
-            box-shadow: 0 0 0 3px #FCF6BA, 0 12px 35px rgba(212, 175, 55, 0.45) !important;
-            transform: scale(1.045);
-            z-index: 30;
-        }
-
-        /* ==================== 4. ADAPTIVE NAVIGATION SHELL (MOBILE BOTTOM BAR <-> TV LEFT RAIL) ==================== */
-        .webview-header {
-            padding-top: calc(0.65rem + var(--safe-top));
-            padding-left: calc(0.85rem + var(--safe-left));
-            padding-right: calc(0.85rem + var(--safe-right));
-        }
-
-        .webview-footer {
-            padding-bottom: calc(0.55rem + var(--safe-bottom));
-            padding-left: calc(0.5rem + var(--safe-left));
-            padding-right: calc(0.5rem + var(--safe-right));
-        }
-
-        /* Desktop / Android TV / Google TV / Projector Left Collapsible Navigation Rail (>= 1024px) */
-        .tv-side-rail {
-            width: var(--rail-collapsed);
-            padding-top: calc(1rem + var(--safe-top));
-            padding-bottom: calc(1rem + var(--safe-bottom));
-            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
-        }
-
-        .tv-side-rail:hover,
-        .tv-side-rail:focus-within,
-        .tv-side-rail.rail-expanded {
-            width: var(--rail-expanded);
-            background: linear-gradient(90deg, rgba(8, 8, 11, 0.98) 0%, rgba(14, 14, 19, 0.94) 80%, rgba(14, 14, 19, 0.8) 100%);
-            box-shadow: 16px 0 48px rgba(0, 0, 0, 0.8);
-        }
-
-        .tv-side-rail .rail-text {
-            opacity: 0;
-            transform: translateX(-8px);
-            white-space: nowrap;
-            pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s ease;
-        }
-
-        .tv-side-rail:hover .rail-text,
-        .tv-side-rail:focus-within .rail-text,
-        .tv-side-rail.rail-expanded .rail-text {
-            opacity: 1;
-            transform: translateX(0);
-            pointer-events: auto;
-        }
-
-        /* Active Navigation State (Both Mobile Pill Bar & TV Left Rail) */
-        .nav-btn {
-            position: relative;
-            border-radius: 14px;
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .nav-btn.active-nav {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(252, 246, 186, 0.06));
-        }
-
-        .mobile-nav-btn.active-nav::before {
-            content: "";
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 30px;
-            height: 3px;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, #BF953F, #FCF6BA, #AA771C);
-            box-shadow: 0 0 12px rgba(252, 246, 186, 0.95);
-        }
-
-        .rail-nav-btn.active-nav::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 3.5px;
-            height: 60%;
-            border-radius: 0 9999px 9999px 0;
-            background: linear-gradient(180deg, #BF953F, #FCF6BA, #AA771C);
-            box-shadow: 0 0 14px rgba(252, 246, 186, 0.95);
-        }
-
-        .nav-btn.active-nav .nav-icon-wrap {
-            transform: scale(1.1);
-            box-shadow: 0 0 18px rgba(252, 246, 186, 0.55);
-        }
-
-        .nav-btn.active-nav .nav-label {
-            color: #FCF6BA !important;
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
-        }
-
-        /* ==================== 5. CINEMA POSTER CARDS & SHIMMER ==================== */
-        .thumbnail-card {
-            position: relative;
-            overflow: hidden;
-            scroll-snap-align: start;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.35s ease,
-                        border-color 0.35s ease;
-        }
-
-        .thumbnail-card::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -70%;
-            width: 45%;
-            height: 200%;
-            background: linear-gradient(
-                to right,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(252, 246, 186, 0.3) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: rotate(28deg);
-            transition: left 0.65s ease;
-            pointer-events: none;
-        }
-
-        .thumbnail-card:hover::after,
-        .thumbnail-card:focus-visible::after {
-            left: 135%;
-        }
-
-        .thumbnail-card:hover {
-            transform: translateY(-6px) scale(1.03);
-            border-color: rgba(252, 246, 186, 0.8);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 22px rgba(212, 175, 55, 0.28);
-            z-index: 20;
-        }
-
-        /* Dedicated Smooth Scroll Area strictly inside App Shell */
-        #mainScrollArea {
-            -webkit-overflow-scrolling: touch;
-            overscroll-behavior-y: contain;
-            scroll-behavior: smooth;
-        }
-
-        /* Safe-Area Helpers for Overlays & Reels */
-        .reel-safe-top { top: calc(1rem + var(--safe-top)); }
-        .reel-safe-bottom { bottom: calc(1.5rem + var(--safe-bottom)); }
-        .reel-actions-safe-bottom { bottom: calc(5rem + var(--safe-bottom)); }
-        .toast-safe-top { top: calc(4.75rem + var(--safe-top)); }
-
-        /* Custom Gold Scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #BF953F, #FCF6BA, #AA771C);
-            border-radius: 10px;
-        }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* Crop YouTube Shorts Top Title & Bottom Logo to look 100% Native */
-        .native-reel-iframe {
-            position: absolute;
-            top: -12%;
-            left: -6%;
-            width: 112%;
-            height: 124%;
-            border: 0;
-            pointer-events: none;
-        }
-
-        /* Hero Unified 16:9 Widescreen Cinema Ratio (Same Height/Width Ratio on Phone, Laptop, TV & 300" Projector) */
-        .hero-cinema-stage {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            height: auto;
-            max-height: 70vh;
-        }
+        /* Footer styling keeping original vibe */
+        .footer-logo-img-icon { filter: brightness(0) invert(1); }
+        .footer-logo-name-img { filter: brightness(0) invert(1); }
+        
+        /* Custom Styling for calculation */
+        .calc-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: #666; padding-bottom: 4px; }
+        .calc-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: bold; color: #111; border-top: 1px dashed #ccc; padding-top: 8px; margin-top: 4px; }
     </style>
 </head>
-<body class="bg-lightblack-950 text-white flex flex-col lg:flex-row overflow-hidden">
+<body class="bg-white">
 
-    <!-- ==================== 1. LARGE SCREEN LEFT NAVIGATION RAIL ==================== -->
-    <aside id="tvSideRail" aria-label="Main Navigation Rail" class="tv-side-rail hidden lg:flex flex-col justify-between flex-none z-50 glass-surface border-r border-gold/25 px-2.5 overflow-hidden">
-        <!-- Top Brand Logo -->
-        <div class="space-y-5">
-            <button type="button" onclick="window.location.href='index.html'" class="tv-focusable w-full flex items-center gap-3.5 p-2 rounded-2xl hover:bg-white/5 text-left" data-nav-group="rail">
-                <div class="w-11 h-11 rounded-xl bg-lightblack-800 gold-border flex items-center justify-center flex-none shadow-lg overflow-hidden">
-                    <!-- Yahan apni LOGO image ka naam ya link daalein -->
-                    <img
-                        src="sti.png"
-                        alt="Brand Logo"
-                        onerror="this.src='https://placehold.co/100x100/D4AF37/08080B?text=LOGO'"
-                        class="w-full h-full object-cover"
-                    >
-                </div>
-                <div class="rail-text overflow-hidden flex items-center">
-                    <!-- Yahan apni ZEN-G NAME image ka naam ya link daalein -->
-                    <img
-                        src="lumi.png"
-                        alt=""
-                        onerror="this.src='https://placehold.co/220x60/0E0E13/FCF6BA?text=ZEN-G'"
-                        class="h-7 w-auto max-w-[130px] object-contain"
-                    >
-                </div>
-            </button>
-
-            <!-- Quick Search Button on Side Rail -->
-            <button type="button" onclick="openSearchModal()" class="tv-focusable rail-nav-btn nav-btn w-full flex items-center gap-3.5 p-2.5 rounded-xl hover:bg-white/10 text-white/80 hover:text-white" data-nav-group="rail">
-                <div class="nav-icon-wrap w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center flex-none">
-                    <i class="fa-solid fa-magnifying-glass text-gold-light text-sm"></i>
-                </div>
-                <span class="rail-text text-xs font-bold tracking-wider uppercase">Search 4K</span>
-            </button>
-
-            <div class="h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent mx-1"></div>
-
-            <!-- 5 Core Category Icons (Synced with Mobile Bottom Bar) -->
-            <nav class="flex flex-col gap-2">
-                <!-- 1. Web Series -->
-                <button type="button" data-tab="web-series" onclick="switchCategoryTab('web-series')" class="tv-focusable rail-nav-btn nav-btn w-full flex items-center gap-3.5 p-2.5 text-left" data-nav-group="rail">
-                    <div class="nav-icon-wrap w-9 h-9 rounded-lg bg-cyan-500/15 border-2 border-cyan-400 flex items-center justify-center flex-none shadow-[0_0_12px_rgba(34,211,238,0.4)]">
-                        <i class="fa-solid fa-tv text-cyan-300 text-sm"></i>
-                    </div>
-                    <span class="rail-text nav-label text-xs font-bold tracking-wider uppercase text-cyan-300">Web Series</span>
-                </button>
-
-                <!-- 2. Movie -->
-                <button type="button" data-tab="movies" onclick="switchCategoryTab('movies')" class="tv-focusable rail-nav-btn nav-btn w-full flex items-center gap-3.5 p-2.5 text-left" data-nav-group="rail">
-                    <div class="nav-icon-wrap w-9 h-9 rounded-full bg-gradient-to-tr from-rose-600 to-red-500 ring-2 ring-rose-400/50 flex items-center justify-center flex-none shadow-[0_0_12px_rgba(244,63,94,0.45)]">
-                        <i class="fa-solid fa-film text-white text-sm"></i>
-                    </div>
-                    <span class="rail-text nav-label text-xs font-bold tracking-wider uppercase text-rose-400">Movies</span>
-                </button>
-
-                <!-- 3. Short Film -->
-                <button type="button" data-tab="short-films" onclick="switchCategoryTab('short-films')" class="tv-focusable rail-nav-btn nav-btn w-full flex items-center gap-3.5 p-2.5 text-left" data-nav-group="rail">
-                    <div class="nav-icon-wrap w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center flex-none shadow-[0_0_12px_rgba(245,158,11,0.45)]">
-                        <i class="fa-solid fa-clapperboard text-lightblack-950 text-sm"></i>
-                    </div>
-                    <span class="rail-text nav-label text-xs font-bold tracking-wider uppercase text-amber-400">Short Film</span>
-                </button>
-
-                <!-- 4. Hots (Slightly Larger & Default Active) -->
-                <button type="button" data-tab="hots" onclick="switchCategoryTab('hots')" class="tv-focusable rail-nav-btn nav-btn active-nav w-full flex items-center gap-3.5 p-2 text-left" data-nav-group="rail">
-                    <div class="nav-icon-wrap w-10 h-10 rounded-2xl bg-gradient-to-b from-violet-500/55 to-indigo-900/90 border-2 border-violet-300/80 flex items-center justify-center flex-none shadow-[0_0_18px_rgba(139,92,246,0.65)]">
-                        <i class="fa-solid fa-fire text-violet-200 text-base"></i>
-                    </div>
-                    <span class="rail-text nav-label text-[13px] font-extrabold tracking-wider uppercase text-violet-200">Hots</span>
-                </button>
-
-                <!-- 5. ZEENS -->
-                <button type="button" onclick="openReelPopup()" class="tv-focusable rail-nav-btn nav-btn w-full flex items-center gap-3.5 p-2.5 text-left" data-nav-group="rail">
-                    <div class="nav-icon-wrap w-9 h-9 rounded-tr-2xl rounded-bl-2xl rounded-tl-md rounded-br-md bg-gradient-to-tr from-fuchsia-600 via-pink-500 to-yellow-400 flex items-center justify-center flex-none shadow-[0_0_14px_rgba(236,72,153,0.5)]">
-                        <i class="fa-solid fa-bolt text-white text-sm"></i>
-                    </div>
-                    <span class="rail-text nav-label text-xs font-bold tracking-wider uppercase text-pink-400">ZEENS</span>
-                </button>
-            </nav>
-        </div>
-
-        <!-- Bottom Rail Actions: VIP + Profile -->
-        <div class="space-y-2 pt-3 border-t border-gold/20">
-            <button type="button" onclick="openVipModal()" class="tv-focusable rail-nav-btn nav-btn w-full flex items-center gap-3.5 p-2.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/30 text-left" data-nav-group="rail">
-                <div class="w-9 h-9 rounded-xl gold-shine-bg flex items-center justify-center flex-none">
-                    <i class="fa-solid fa-gem text-lightblack-950 text-sm"></i>
-                </div>
-                <div class="rail-text">
-                    <span class="text-xs font-extrabold gold-shine-text block uppercase tracking-wider">VIP Pass</span>
-                    <span class="text-[10px] text-white/60 block">4K HDR Ad-Free</span>
-                </div>
-            </button>
-
-            <a href="profile.html" class="tv-focusable rail-nav-btn nav-btn w-full flex items-center gap-3.5 p-2.5 rounded-xl hover:bg-white/10" data-nav-group="rail">
-                <div class="w-9 h-9 rounded-full bg-lightblack-700 gold-border flex items-center justify-center text-gold flex-none">
-                    <i class="fa-solid fa-user text-sm"></i>
-                </div>
-                <div class="rail-text">
-                    <span class="text-xs font-bold text-white block">My Profile</span>
-                    <span class="text-[10px] text-emerald-400 block font-semibold">● Online</span>
-                </div>
-            </a>
-        </div>
-    </aside>
-
-    <!-- ==================== 2. MAIN APP SHELL COLUMN (TOP HUD + SCROLLABLE STAGE + MOBILE BOTTOM BAR) ==================== -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden relative bg-gradient-to-b from-lightblack-950 via-lightblack-900 to-lightblack-950">
-
-        <!-- TOP ADAPTIVE HEADER / ANDROID TV CINEMA HUD -->
-        <header class="webview-header flex-none relative z-40 glass-surface border-b border-gold/25 pb-2.5 lg:py-3 lg:px-8 transition-all">
-            <div class="w-full flex items-center justify-between gap-2 relative">
-
-                <!-- Mobile/Tablet Left Logo | Large Screen Brand & Active Category -->
-                <div class="flex items-center gap-2.5">
-                    <!-- Mobile Logo Button -->
-                    <button type="button" onclick="window.location.href='index.html'" class="lg:hidden flex items-center gap-2.5 focus:outline-none">
-                        <div class="w-9 h-9 rounded-xl bg-lightblack-800 gold-border flex items-center justify-center shadow-lg overflow-hidden">
-                            <!-- Yahan apni LOGO image ka naam ya link daalein -->
-                            <img
-                                src="sti.png"
-                                alt="Brand Logo"
-                                onerror="this.src='https://placehold.co/100x100/D4AF37/08080B?text=LOGO'"
-                                class="w-full h-full object-cover"
-                            >
-                        </div>
-                    </button>
-
-                    <!-- Large Screen Brand Pill -->
-                    <div class="hidden lg:flex items-center gap-3">
-                        <div class="flex items-center gap-2.5 glass-pill px-3.5 py-1.5 rounded-full">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-none"></span>
-                            <!-- Yahan apni ZEN-G NAME image ka naam ya link daalein -->
-                            <img
-                                src="lumi.png"
-                                alt=""
-                                onerror="this.src='https://placehold.co/220x60/0E0E13/FCF6BA?text=ZEN-G'"
-                                class="h-5 w-auto max-w-[120px] object-contain"
-                            >
-                        </div>
-                        <span id="activeCategoryPill" class="text-xs font-bold tracking-wider uppercase text-white/70 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
-                            Hots
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Mobile/Tablet Center Brand Title Image -->
-                <div class="lg:hidden flex items-center cursor-pointer absolute left-1/2 -translate-x-1/2" onclick="window.location.href='index.html'">
-                    <div class="flex items-center justify-center">
-                        <!-- Yahan apni ZEN-G NAME image ka naam ya link daalein -->
-                        <img
-                            src="lumi.png"
-                            alt="ZEN-G"
-                            onerror="this.src='https://placehold.co/240x64/0E0E13/FCF6BA?text=ZEN-G'"
-                            class="h-7 sm:h-8 w-auto max-w-[140px] sm:max-w-[180px] object-contain"
-                        >
-                    </div>
-                </div>
-
-                <!-- Right Controls: Search + VIP Chip + Live Clock (TV) + Profile -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Universal Search Trigger -->
-                    <button type="button" onclick="openSearchModal()" aria-label="Search" class="tv-focusable w-9 h-9 lg:w-auto lg:px-4 lg:h-10 rounded-full glass-pill flex items-center justify-center gap-2 text-white/90 hover:text-gold-light hover:border-gold/50 transition" data-nav-group="header">
-                        <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm text-gold"></i>
-                        <span class="hidden lg:inline text-xs font-semibold text-white/75">Search movies, series...</span>
-                    </button>
-
-                    <!-- Mobile VIP Trigger -->
-                    <button type="button" onclick="openVipModal()" aria-label="VIP Pass" class="hidden sm:flex lg:hidden items-center gap-1.5 px-3 h-9 rounded-full gold-shine-bg text-[11px] uppercase tracking-wider">
-                        <i class="fa-solid fa-crown text-xs"></i>
-                        <span>VIP</span>
-                    </button>
-
-                    <!-- Live Android TV / Google TV System Clock (Visible on Tablet/TV/Projector) -->
-                    <div class="hidden md:flex items-center gap-2 glass-pill px-3.5 h-9 lg:h-10 rounded-full">
-                        <i class="fa-regular fa-clock text-gold text-xs"></i>
-                        <span id="tvSystemClock" class="text-xs font-bold tracking-wider text-white/90 tabular-nums">--:--</span>
-                    </div>
-
-                    <!-- Profile Avatar -->
-                    <a href="profile.html" aria-label="Profile" class="tv-focusable w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-lightblack-700 gold-border flex items-center justify-center text-gold hover:bg-gold hover:text-lightblack-950 transition" data-nav-group="header">
-                        <i class="fa-solid fa-user text-xs sm:text-sm"></i>
-                    </a>
-                </div>
-            </div>
-        </header>
-
-        <!-- ==================== 3. SCROLLABLE CINEMA STAGE (100% FLUID FROM MOBILE TO 300" 4K PROJECTOR) ==================== -->
-        <div id="mainScrollArea" class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden">
-            <main id="home" class="w-full mx-auto px-3 sm:px-5 lg:px-8 xl:px-10 pt-3 lg:pt-5 pb-8 lg:pb-12">
-
-                <!-- IMMERSIVE 2026 HERO 4096x2160 CINEMA STAGE -->
-                <section aria-label="Featured 4K Showcase" class="hero-cinema-stage relative w-full rounded-2xl lg:rounded-3xl overflow-hidden gold-border shadow-[0_16px_60px_rgba(0,0,0,0.85)] bg-lightblack-900">
-                    <!-- Automatic HTML5 Video Element (Default: Hots Promo) -->
-                    <video
-                        id="heroVideo"
-                        class="w-full h-full object-cover brightness-90 scale-[1.03] transition-transform duration-1000"
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        poster="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1920&q=85"
-                    >
-                        <source id="heroVideoSource" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-                    </video>
-
-                    <!-- Multi-Layer Cinema Vignette (Google TV / JioTV+ Depth Look) -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-lightblack-950 via-lightblack-950/45 to-transparent pointer-events-none"></div>
-                    <div class="absolute inset-0 bg-gradient-to-r from-lightblack-950/95 via-lightblack-950/45 to-transparent pointer-events-none"></div>
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.14),transparent_48%)] pointer-events-none"></div>
-
-                    <!-- Bottom-Left Featured Metadata & D-Pad Focusable Controls -->
-                    <div class="absolute bottom-2.5 left-3 right-3 sm:bottom-7 sm:left-7 lg:bottom-10 lg:left-10 max-w-2xl xl:max-w-3xl z-20 flex flex-col justify-end">
-                        <div class="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1 sm:mb-2.5">
-                        </div>
-
-                        <!-- Action Controls: Watch Now (Linked to HTML Page) + Audio Mute/Unmute -->
-                        <div class="flex flex-wrap items-center gap-2 sm:gap-3.5 mt-2 sm:mt-5 lg:mt-6" id="heroActionRow">
-                            <!-- Watch Now HTML Page Link (Default: watch-hots.html, updates per tab via categoryScreensData.hero.watchUrl) -->
-                            <a id="heroWatchNowLink" href="watch-hots.html" class="tv-focusable gold-shine-bg px-3.5 sm:px-8 lg:px-9 py-1.5 sm:py-3.5 rounded-lg sm:rounded-xl lg:rounded-2xl text-[10px] sm:text-sm lg:text-base flex items-center gap-1.5 sm:gap-2.5 shadow-xl cursor-pointer" data-nav-group="hero">
-                                <i class="fa-solid fa-play text-lightblack-950 text-[10px] sm:text-sm"></i>
-                                <span class="uppercase tracking-wider font-extrabold">Watch Now</span>
-                            </a>
-
-                            <button type="button" id="heroAudioToggleBtn" onclick="toggleHeroAudio()" aria-label="Toggle Hero Audio" class="tv-focusable glass-pill hover:bg-white/15 w-7 h-7 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl lg:rounded-2xl flex items-center justify-center text-gold transition" data-nav-group="hero" title="Toggle Preview Sound">
-                                <i id="heroAudioIcon" class="fa-solid fa-volume-xmark text-xs sm:text-base"></i>
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== 4. DYNAMIC 4K CONTENT RAILS ==================== -->
-                <div id="ottSectionsContainer" class="mt-5 lg:mt-8 space-y-8 lg:space-y-11">
-                    <!-- Populated dynamically via JS based on active tab -->
-                </div>
-            </main>
-        </div>
-
-        <!-- ==================== 5. MOBILE & TABLET DOCKED BOTTOM NAVIGATION BAR (5 EQUAL COLUMNS, HOTS CENTERED, LARGER & DEFAULT) ==================== -->
-        <footer class="webview-footer lg:hidden flex-none relative z-40 w-full glass-surface border-t border-gold/35 pt-2 shadow-[0_-10px_30px_rgba(0,0,0,0.85)] overflow-visible">
-            <div class="max-w-3xl mx-auto grid grid-cols-5 items-end w-full">
-                <!-- 1. Short Film -->
-                <button type="button" data-tab="short-films" onclick="switchCategoryTab('short-films')" class="mobile-nav-btn nav-btn group w-full flex flex-col items-center justify-center py-1 px-0.5 focus:outline-none">
-                    <div class="nav-icon-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-[0_0_12px_rgba(245,158,11,0.45)] group-active:scale-95 transition-transform">
-                        <i class="fa-solid fa-clapperboard text-lightblack-950 text-sm"></i>
-                    </div>
-                    <span class="nav-label text-[9px] sm:text-xs font-bold tracking-wide uppercase mt-1 text-amber-400 whitespace-nowrap leading-tight transition-colors">Short Film</span>
-                </button>
-
-                <!-- 2. Movie -->
-                <button type="button" data-tab="movies" onclick="switchCategoryTab('movies')" class="mobile-nav-btn nav-btn group w-full flex flex-col items-center justify-center py-1 px-0.5 focus:outline-none">
-                    <div class="nav-icon-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-rose-600 to-red-500 ring-2 ring-rose-400/50 flex items-center justify-center shadow-[0_0_12px_rgba(244,63,94,0.45)] group-active:scale-95 transition-transform">
-                        <i class="fa-solid fa-film text-white text-sm"></i>
-                    </div>
-                    <span class="nav-label text-[9px] sm:text-xs font-bold tracking-wide uppercase mt-1 text-rose-400 whitespace-nowrap leading-tight transition-colors">Movie</span>
-                </button>
-
-                <!-- 3. Hots (EXACT CENTER, SLIGHTLY BIGGER & DEFAULT ACTIVE) -->
-                <button type="button" data-tab="hots" onclick="switchCategoryTab('hots')" class="mobile-nav-btn nav-btn active-nav group w-full flex flex-col items-center justify-center py-1 px-0.5 focus:outline-none">
-                    <div class="nav-icon-wrap w-10 h-10 sm:w-11 sm:h-11 -mt-2 rounded-2xl bg-gradient-to-b from-violet-500/55 to-indigo-900/90 border-2 border-violet-300/80 flex items-center justify-center shadow-[0_0_18px_rgba(139,92,246,0.65)] group-active:scale-95 transition-transform">
-                        <i class="fa-solid fa-fire text-violet-200 text-base sm:text-lg"></i>
-                    </div>
-                    <span class="nav-label text-[10px] sm:text-xs font-extrabold tracking-wider uppercase mt-1 text-violet-200 whitespace-nowrap leading-tight transition-colors">Hots</span>
-                </button>
-
-                <!-- 4. ZEENS -->
-                <button type="button" onclick="openReelPopup()" class="mobile-nav-btn nav-btn group w-full flex flex-col items-center justify-center py-1 px-0.5 focus:outline-none">
-                    <div class="nav-icon-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-tr-2xl rounded-bl-2xl rounded-tl-md rounded-br-md bg-gradient-to-tr from-fuchsia-600 via-pink-500 to-yellow-400 flex items-center justify-center shadow-[0_0_14px_rgba(236,72,153,0.5)] group-active:scale-95 transition-transform">
-                        <i class="fa-solid fa-bolt text-white text-sm"></i>
-                    </div>
-                    <span class="nav-label text-[9px] sm:text-xs font-bold tracking-wide uppercase mt-1 text-pink-400 whitespace-nowrap leading-tight transition-colors">ZEENS</span>
-                </button>
-
-                <!-- 5. Web Series -->
-                <button type="button" data-tab="web-series" onclick="switchCategoryTab('web-series')" class="mobile-nav-btn nav-btn group w-full flex flex-col items-center justify-center py-1 px-0.5 focus:outline-none">
-                    <div class="nav-icon-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-cyan-500/15 border-2 border-cyan-400 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.4)] group-active:scale-95 transition-all">
-                        <i class="fa-solid fa-tv text-cyan-300 text-sm"></i>
-                    </div>
-                    <span class="nav-label text-[9px] sm:text-xs font-bold tracking-wide uppercase mt-1 text-cyan-300 whitespace-nowrap leading-tight transition-colors">Web Series</span>
-                </button>
-            </div>
-        </footer>
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand text-white text-xs sm:text-sm text-center py-2 font-medium tracking-wide w-full z-50 relative">
+        Secure checkout • Fast delivery • Customer support available
     </div>
 
-    <!-- ==================== 6. UNIVERSAL 4K SEARCH OVERLAY (ANDROID MOBILE + TV REMOTE READY) ==================== -->
-    <div id="searchModal" class="fixed inset-0 z-[65] hidden flex-col bg-lightblack-950/95 backdrop-blur-2xl">
-        <div class="webview-header flex-none border-b border-gold/25 pb-4 px-4 lg:px-10">
-            <div class="max-w-5xl mx-auto flex items-center gap-3">
-                <div class="flex-1 flex items-center gap-3 bg-lightblack-800 gold-border rounded-2xl px-4 py-3">
-                    <i class="fa-solid fa-magnifying-glass text-gold text-base"></i>
-                    <input
-                        id="globalSearchInput"
-                        type="text"
-                        autocomplete="off"
-                        oninput="runGlobalSearch(this.value)"
-                        placeholder="Search 4K Web Series, Movies, Short Films, Hots..."
-                        class="w-full bg-transparent text-white text-sm sm:text-base placeholder-white/45 focus:outline-none"
-                    >
-                    <button type="button" onclick="clearGlobalSearch()" id="clearSearchBtn" class="hidden text-white/50 hover:text-white">
-                        <i class="fa-solid fa-circle-xmark"></i>
-                    </button>
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <img src="sukh.png" alt="Icon" class="w-8 h-8 sm:w-10 sm:h-10 object-cover rounded-full border border-gray-200" onerror="this.src='https://placehold.co/40x40/1A362D/ffffff?text=S'">
+                    <img src="sukhname.png" alt="Sukh" class="h-5 sm:h-6 w-auto" onerror="this.outerHTML='<span class=\'font-bold text-xl sm:text-2xl text-brand\'>SUKH</span><span class=\'font-bold text-xl sm:text-2xl text-gold\'>HealthCare</span>'">
                 </div>
-                <button type="button" onclick="closeSearchModal()" class="tv-focusable w-11 h-11 rounded-2xl glass-pill flex items-center justify-center text-white hover:text-gold transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex gap-8 items-center">
+                    <a href="#details" class="text-gray-500 hover:text-brand text-sm font-medium transition">Product Details</a>
+                    <a href="#reviews" class="text-gray-500 hover:text-brand text-sm font-medium transition">Reviews</a>
+                    <a href="#faqs" class="text-gray-500 hover:text-brand text-sm font-medium transition">FAQs</a>
+                    
+                    <!-- Cart Icon -->
+                    <div class="relative cursor-pointer ml-4" onclick="openCheckoutModal()">
+                        <i class="fa-solid fa-cart-shopping text-xl text-gray-700"></i>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">0</span>
+                    </div>
+                </nav>
+
+                <!-- Mobile Cart -->
+                <div class="md:hidden relative cursor-pointer" onclick="openCheckoutModal()">
+                    <i class="fa-solid fa-cart-shopping text-xl text-gray-700"></i>
+                    <span id="cartBadgeMobile" class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">0</span>
+                </div>
             </div>
         </div>
-        <div class="flex-1 overflow-y-auto px-4 lg:px-10 py-6">
-            <div class="max-w-5xl mx-auto">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 id="searchResultHeading" class="font-royal text-sm sm:text-lg font-extrabold gold-shine-text uppercase tracking-wider">Popular 4K Catalog</h3>
-                    <span id="searchResultCount" class="text-xs text-white/60 font-semibold"></span>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Breadcrumbs -->
+        <div class="text-xs sm:text-sm text-gray-500 mb-6 flex gap-2 items-center flex-wrap">
+            <a href="#" class="hover:text-brand">Home</a> › 
+            <a href="#" class="hover:text-brand">Health & Wellness</a> › 
+            <a href="#" class="hover:text-brand">Supplements</a> › 
+            <span class="text-gray-900 font-medium">Kama-XXX Gold</span>
+        </div>
+
+        <!-- Product Hero Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 mb-16" id="details">
+            
+            <!-- LEFT: Image Gallery -->
+            <div class="product-gallery w-full max-w-lg mx-auto md:max-w-none">
+                <div class="border border-gray-200 rounded-2xl overflow-hidden aspect-square flex items-center justify-center bg-[#F9F9F9] relative" id="swipeContainer">
+                    <img id="mainImage" src="kama-xxx-initial.webp" alt="Kama-XXX Gold" class="w-full h-full object-contain p-4 mix-blend-multiply transition-opacity duration-300" onerror="this.src='https://placehold.co/600x600/f0f0f0/333?text=Product+Image'">
                 </div>
-                <div id="searchResultsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-                    <!-- Populated via JS -->
+                
+                <!-- Thumbnails -->
+                <div class="flex gap-3 mt-4 overflow-x-auto hide-scrollbar pb-2" id="thumbnailsContainer">
+                    <img src="kama-xxx-initial.webp" class="thumb-img active w-20 h-20 object-contain bg-[#F9F9F9] rounded-lg border-2" onclick="changeGalleryImage(0)" onerror="this.src='https://placehold.co/100x100/f0f0f0/333?text=1'">
+                    <img src="kama-xxx-one.webp" class="thumb-img w-20 h-20 object-contain bg-[#F9F9F9] rounded-lg border-2" onclick="changeGalleryImage(1)" onerror="this.src='https://placehold.co/100x100/f0f0f0/333?text=2'">
+                    <img src="kama-xxx-two.webp" class="thumb-img w-20 h-20 object-contain bg-[#F9F9F9] rounded-lg border-2" onclick="changeGalleryImage(2)" onerror="this.src='https://placehold.co/100x100/f0f0f0/333?text=3'">
+                    <img src="kama-xxx-three.webp" class="thumb-img w-20 h-20 object-contain bg-[#F9F9F9] rounded-lg border-2" onclick="changeGalleryImage(3)" onerror="this.src='https://placehold.co/100x100/f0f0f0/333?text=4'">
+                    <img src="kama-xxx-four.webp" class="thumb-img w-20 h-20 object-contain bg-[#F9F9F9] rounded-lg border-2" onclick="changeGalleryImage(4)" onerror="this.src='https://placehold.co/100x100/f0f0f0/333?text=5'">
                 </div>
+            </div>
+
+            <!-- RIGHT: Product Info -->
+            <div class="product-info flex flex-col justify-start">
+                
+                <h4 class="text-[11px] sm:text-xs font-bold text-brand tracking-widest uppercase mb-2">Ayurvedic Proprietary Medicine</h4>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-3">Sukh Kama-XXX Gold with Ayurvedic Herbs — Capsules</h1>
+                
+                <!-- Reviews Summary Link -->
+                <div class="flex items-center gap-2 mb-6 cursor-pointer" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">
+                    <div class="flex text-yellow-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="font-bold text-sm text-gray-900">4.8</span>
+                    <span class="text-sm text-gray-500 underline decoration-gray-300 underline-offset-4 hover:text-brand">Customer Reviews</span>
+                </div>
+
+                <!-- Price Box -->
+                <div class="bg-lightBg border border-[#E2EFE9] rounded-2xl p-5 mb-6">
+                    <div class="flex items-end gap-3 mb-1">
+                        <!-- Updated Display Price to 498 logically based on base+tax setup below -->
+                        <span class="text-4xl font-bold text-gray-900 leading-none">₹498</span>
+                        <span class="text-lg text-gray-400 line-through mb-1">₹899</span>
+                        <span class="bg-green-100 text-brand text-xs font-bold px-2 py-1 rounded mb-1">SAVE ₹401</span>
+                    </div>
+                    <p class="text-xs text-gray-500">₹422.03 + 18% GST (Inclusive in total)</p>
+                </div>
+
+                <!-- Bullet Points -->
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check text-brand mt-1 text-sm"></i>
+                        <span class="text-sm text-gray-700 leading-relaxed">Convenient capsule pack designed for easy use.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check text-brand mt-1 text-sm"></i>
+                        <span class="text-sm text-gray-700 leading-relaxed">Formulated with Ayurvedic herbs; check the pack/label for complete ingredient information.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-check text-brand mt-1 text-sm"></i>
+                        <span class="text-sm text-gray-700 leading-relaxed">Buy directly through the product checkout for a simple, secure ordering experience.</span>
+                    </li>
+                </ul>
+
+                <!-- Actions Container -->
+                <div class="flex flex-col gap-3 mb-6">
+                    
+                    <!-- Qty (Kept as before, but width adjusted to fit nicely if needed, though usually it's fine) -->
+                    <div class="flex items-center border border-gray-300 rounded-lg h-12 w-32 bg-white mx-auto sm:mx-0 mb-2">
+                        <button type="button" class="w-10 h-full flex items-center justify-center text-gray-600 hover:bg-gray-50 rounded-l-lg transition" onclick="updateQty(-1)"><i class="fa-solid fa-minus text-xs"></i></button>
+                        <input type="number" id="productQty" class="w-full h-full text-center font-semibold text-gray-900 border-none bg-transparent outline-none p-0" value="1" readonly>
+                        <button type="button" class="w-10 h-full flex items-center justify-center text-gray-600 hover:bg-gray-50 rounded-r-lg transition" onclick="updateQty(1)"><i class="fa-solid fa-plus text-xs"></i></button>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <button class="w-full py-3 sm:py-3.5 border-2 border-brand text-brand font-bold text-[15px] rounded-full hover:bg-gray-50 transition uppercase tracking-wide bg-white" onclick="addToCart()">Add to Cart</button>
+                    
+                    <!-- Buy Now -->
+                    <button class="w-full py-3 sm:py-3.5 bg-brand text-white font-bold text-[15px] rounded-full hover:bg-brandHover transition uppercase tracking-wide shadow-[0_4px_10px_rgba(26,54,45,0.4)]" onclick="openCheckoutModal()">Buy It Now</button>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="flex justify-between items-center flex-wrap gap-2 pt-2 border-t border-gray-100">
+                    <div class="flex items-center gap-1.5 text-xs text-gray-600 font-medium bg-gray-50 px-2.5 py-1.5 rounded border border-gray-100">
+                        <i class="fa-solid fa-check text-brand"></i> Secure Checkout
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-gray-600 font-medium bg-gray-50 px-2.5 py-1.5 rounded border border-gray-100">
+                        <i class="fa-solid fa-check text-brand"></i> Authentic Product
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-gray-600 font-medium bg-gray-50 px-2.5 py-1.5 rounded border border-gray-100">
+                        <i class="fa-solid fa-check text-brand"></i> Support Available
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TABS SECTION -->
+        <div class="mb-16 border-t border-gray-200 pt-8">
+            <!-- Tab Headers -->
+            <div class="flex gap-6 sm:gap-10 border-b border-gray-200 overflow-x-auto hide-scrollbar mb-8 pb-1">
+                <button class="tab-btn active pb-3 whitespace-nowrap" onclick="switchTab('desc', this)">Description</button>
+                <button class="tab-btn pb-3 whitespace-nowrap" onclick="switchTab('ingredients', this)">All Ingredients</button>
+                <button class="tab-btn pb-3 whitespace-nowrap" onclick="switchTab('usage', this)">How to Use</button>
+                <button class="tab-btn pb-3 whitespace-nowrap" onclick="switchTab('additional', this)">Additional Info</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="tab-content" id="tab-desc">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">About Kama-XXX Gold</h3>
+                <p class="text-gray-600 mb-8 max-w-4xl leading-relaxed">
+                    A premium Ayurvedic proprietary medicine from Sukh HealthCare. Product details, ingredients, directions and applicable warnings should always be checked on the product packaging and label before use.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-gray-200 rounded-xl p-6 bg-white shadow-sm">
+                        <h4 class="font-bold text-lg text-brand mb-2">What's Inside</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">5 capsules per pack. Refer to the product label for the complete composition and ingredient list.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-6 bg-white shadow-sm">
+                        <h4 class="font-bold text-lg text-brand mb-2">Product Information</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Keep the pack stored as directed on the label. Do not use beyond the stated expiry date. 100% गुप्त पैकिंग और प्राइवेसी।</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="tab-ingredients">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Key Ingredients</h3>
+                <p class="text-gray-600 mb-8 max-w-4xl leading-relaxed">
+                    Ashwagandha, Shilajit (Pure), Safed Musli, Kaunch Beej, Vidari Kand, Jaiphal, Siddha Makardhwaj, Lauh Bhasma, and essential Ayurvedic herbs carefully selected for vitality.
+                </p>
+            </div>
+
+            <div class="tab-content hidden" id="tab-usage">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Directions for Use</h3>
+                <p class="text-gray-600 mb-8 max-w-4xl leading-relaxed">
+                    Take 1 capsule at night with lukewarm milk, or as directed by a health expert/physician. Do not exceed the stated dose.
+                </p>
+            </div>
+
+            <div class="tab-content hidden" id="tab-additional">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Policies & Info</h3>
+                <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                    <li><strong>Cancellation:</strong> Orders can be cancelled before they are shipped. Once dispatched, cancellation is not possible.</li>
+                    <li><strong>Return & Refund:</strong> No returns accepted for hygiene reasons unless the product is delivered damaged (Unboxing video required).</li>
+                    <li><strong>Delivery:</strong> 5-7 Business Days delivery timeline excluding holidays. No COD available.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- REVIEWS SECTION -->
+        <div class="mb-16 border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm bg-white" id="reviews">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-gray-100 pb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Customer Reviews</h2>
+                    <div class="flex items-center gap-3">
+                        <div class="flex text-yellow-400 text-lg">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="font-bold text-gray-900 text-lg">4.8/5</span>
+                        <span class="text-gray-500 text-sm">Based on <span id="total-reviews-count">10,409</span> feedbacks</span>
+                    </div>
+                </div>
+                <!-- Write a review button -->
+                <button onclick="openReviewModal()" class="bg-brand text-white px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-brandHover transition shadow whitespace-nowrap">
+                    <i class="fa-solid fa-pen mr-2"></i>Write a Review
+                </button>
+            </div>
+
+            <!-- Dynamic Reviews Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="dynamic-reviews-container">
+                <!-- Filled via JS -->
+            </div>
+            
+            <div class="mt-8 text-center">
+                 <button id="seeMoreReviewsBtn" class="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-full font-medium text-sm hover:bg-gray-50 transition">See More Reviews</button>
+            </div>
+        </div>
+
+        <!-- BANNER & FAQ SECTION -->
+        <div class="mb-16 max-w-4xl mx-auto" id="faqs">
+            
+            <!-- Sticky Like CTA Inside Content -->
+            <div class="bg-brand rounded-xl sm:rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 mb-12 shadow-xl">
+                <div>
+                    <h3 class="text-white text-xl sm:text-2xl font-bold mb-1">Ready to place your order?</h3>
+                    <p class="text-white/80 text-sm">Choose your quantity and continue to checkout.</p>
+                </div>
+                <button class="w-full sm:w-auto bg-white text-brand px-8 py-3.5 rounded-lg font-bold shadow hover:bg-gray-100 transition whitespace-nowrap" onclick="openCheckoutModal()">BUY IT NOW — ₹498</button>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+            
+            <div class="border-t border-gray-200">
+                <!-- FAQ Item -->
+                <div class="border-b border-gray-200">
+                    <button class="faq-btn w-full py-5 flex justify-between items-center text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg">What is the pack size?</span>
+                        <i class="fa-solid fa-plus faq-icon transition-transform duration-300 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p class="pb-5 text-gray-600 leading-relaxed text-sm">The pack contains 5 Ayurvedic capsules designed for easy consumption.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item -->
+                <div class="border-b border-gray-200">
+                    <button class="faq-btn w-full py-5 flex justify-between items-center text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg">Is Cash on Delivery available?</span>
+                        <i class="fa-solid fa-plus faq-icon transition-transform duration-300 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p class="pb-5 text-gray-600 leading-relaxed text-sm">No, we currently only support secure prepaid orders to ensure fast and safe delivery.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item -->
+                <div class="border-b border-gray-200">
+                    <button class="faq-btn w-full py-5 flex justify-between items-center text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg">How should I use the product?</span>
+                        <i class="fa-solid fa-plus faq-icon transition-transform duration-300 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p class="pb-5 text-gray-600 leading-relaxed text-sm">Take 1 capsule at night with lukewarm milk, or as directed by your health expert.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item -->
+                <div class="border-b border-gray-200">
+                    <button class="faq-btn w-full py-5 flex justify-between items-center text-left focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg">How can I contact support?</span>
+                        <i class="fa-solid fa-plus faq-icon transition-transform duration-300 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p class="pb-5 text-gray-600 leading-relaxed text-sm">You can reach out via WhatsApp at +91-9306027053 or email us at healthcaresukh@gmail.com.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SMART STICKY BOTTOM BAR (Appears when scrolled past Add to cart) -->
+    <div id="smartStickyBar" class="fixed bottom-0 left-0 w-full z-40 p-3 sm:p-4 transform translate-y-full transition-transform duration-300 ease-in-out hidden md:block pointer-events-none">
+        <div class="max-w-4xl mx-auto bg-brand rounded-2xl p-3 sm:p-4 flex justify-between items-center text-white shadow-2xl pointer-events-auto border border-green-800/50">
+            <div class="hidden sm:block">
+                <div class="font-bold text-lg leading-tight">Ready to order?</div>
+                <div class="text-xs opacity-80">Fast & Secure Checkout</div>
+            </div>
+            <div class="flex gap-3 w-full sm:w-auto">
+                 <button class="flex-1 sm:flex-none border-2 border-white/80 bg-transparent text-white px-6 py-2.5 rounded-full font-bold hover:bg-white/10 transition whitespace-nowrap text-[13px] tracking-wide" onclick="addToCart()">ADD TO CART</button>
+                 <button class="flex-1 sm:flex-none bg-white text-brand px-8 py-2.5 rounded-full font-bold shadow hover:bg-gray-100 transition whitespace-nowrap text-[13px] tracking-wide" onclick="openCheckoutModal()">BUY IT NOW</button>
             </div>
         </div>
     </div>
+    
+    <!-- Mobile specific sticky bar (Redesigned based on the image) -->
+    <div class="fixed bottom-0 left-0 w-full z-40 bg-white/95 backdrop-blur-sm border-t border-gray-200 px-4 py-3 flex flex-col gap-2.5 md:hidden shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.1)] pb-5">
+        <button class="w-full py-3 border-2 border-brand text-brand bg-white rounded-full font-bold text-[15px] tracking-wide" onclick="addToCart()">ADD TO CART</button>
+        <button class="w-full py-3 bg-brand text-white rounded-full font-bold text-[15px] tracking-wide shadow-[0_4px_10px_rgba(26,54,45,0.4)]" onclick="openCheckoutModal()">BUY IT NOW</button>
+    </div>
 
-    <!-- ==================== 7. NATIVE REEL POPUP MODAL (5TH ICON - YT SHORTS AS APP REELS) ==================== -->
-    <div id="reelPopupModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-lightblack-950/96 backdrop-blur-2xl sm:p-4">
-        <!-- Close Button -->
-        <button type="button" onclick="closeReelPopup()" class="reel-safe-top tv-focusable fixed right-4 lg:right-8 z-[75] w-11 h-11 rounded-full bg-lightblack-900/85 gold-border flex items-center justify-center text-white hover:text-gold transition shadow-lg">
-            <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="checkoutModalOverlay">
+        <div class="checkout-modal">
+            <button type="button" class="absolute top-4 right-5 text-gray-400 hover:text-gray-700 text-xl" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-1 text-center">Secure Checkout</h2>
+            <p class="text-center text-gray-500 text-sm mb-6">Please enter your delivery details accurately.</p>
 
-        <!-- Up-Down Navigation Controls -->
-        <div class="hidden sm:flex flex-col space-y-3 fixed right-8 top-1/2 -translate-y-1/2 z-[75]">
-            <button type="button" onclick="scrollReelBy(-1)" class="tv-focusable w-12 h-12 rounded-full bg-lightblack-800 gold-border flex items-center justify-center text-gold hover:bg-gold hover:text-lightblack-950 transition shadow-lg" title="Previous ZEENS">
-                <i class="fa-solid fa-chevron-up"></i>
-            </button>
-            <button type="button" onclick="scrollReelBy(1)" class="tv-focusable w-12 h-12 rounded-full bg-lightblack-800 gold-border flex items-center justify-center text-gold hover:bg-gold hover:text-lightblack-950 transition shadow-lg" title="Next ZEENS">
-                <i class="fa-solid fa-chevron-down"></i>
-            </button>
-        </div>
+            <!-- Product Preview -->
+            <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl mb-4 border border-gray-100">
+                <img src="kama-xxx-initial.webp" alt="Product" id="checkoutProductImg" class="w-16 h-16 object-contain bg-white rounded-lg border border-gray-200" onerror="this.src='https://placehold.co/60x60/f0f0f0/333'">
+                <div class="flex-1">
+                    <strong class="block text-gray-900 font-bold text-sm">Sukh Kama-XXX Gold</strong>
+                    <div class="text-gray-500 text-xs mt-1"><span id="checkoutQtyDisplay">Qty: 1</span></div>
+                </div>
+            </div>
 
-        <!-- 9:16 Vertical Swipe Container (Scales cleanly even on 4K TV / Projector) -->
-        <div id="reelFeedContainer" class="w-full h-[100dvh] sm:h-[88vh] sm:aspect-[9/16] sm:max-w-[92vw] sm:rounded-3xl sm:gold-border bg-lightblack-900 overflow-y-scroll snap-y snap-mandatory no-scrollbar relative shadow-[0_0_80px_rgba(212,175,55,0.22)]">
-            <!-- Dynamically filled from reelShortsData -->
+            <!-- Tax Calculation Display -->
+            <div class="bg-[#F8F9F5] p-4 rounded-lg mb-6 border border-[#E2EFE9]">
+                <div class="calc-row"><span>Base Selling Price:</span> <span id="modalBasePrice">₹422.03</span></div>
+                <div class="calc-row"><span>IGST (9%):</span> <span id="modalIgst">₹37.98</span></div>
+                <div class="calc-row"><span>CGST (9%):</span> <span id="modalCgst">₹37.98</span></div>
+                <div class="calc-total"><span>Total Payable:</span> <span id="modalTotalDisp">₹498.00</span></div>
+            </div>
+
+            <form id="directCheckoutForm" onsubmit="submitOrder(event)">
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Full Name *</label>
+                        <input type="text" id="chkName" class="form-input" required minlength="3">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Email ID *</label>
+                        <input type="email" id="chkEmail" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Phone Number *</label>
+                        <input type="tel" id="chkPhone" class="form-input" required pattern="[6-9]\d{9}" placeholder="10 digit number">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Full Address *</label>
+                        <textarea id="chkAddress" class="form-input min-h-[60px] resize-none" required minlength="10"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-brand text-white py-4 rounded-lg font-bold text-lg hover:bg-brandHover transition shadow-lg relative flex justify-center items-center">
+                    <span id="btnText"><i class="fa-solid fa-lock mr-2 text-sm"></i> Pay <span id="btnPayAmount">₹498</span></span>
+                    <span id="btnLoader" class="hidden"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing...</span>
+                </button>
+                
+                <p class="text-center text-[10px] text-gray-400 mt-4 leading-relaxed">
+                    By placing this order, you agree to our Terms & Privacy Policy.<br>Payments processed securely via Razorpay.
+                </p>
+            </form>
         </div>
     </div>
 
-    <!-- ==================== 8. VIP PASS MODAL ==================== -->
-    <div id="vipModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-lightblack-950/85 backdrop-blur-lg p-4">
-        <div class="bg-lightblack-800 gold-border rounded-3xl max-w-md w-full p-6 sm:p-7 text-center relative shadow-[0_0_60px_rgba(212,175,55,0.28)]">
-            <button type="button" onclick="closeVipModal()" class="tv-focusable absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:text-white text-base">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="w-16 h-16 rounded-2xl gold-shine-bg mx-auto flex items-center justify-center mb-4">
-                <i class="fa-solid fa-crown text-3xl text-lightblack-950"></i>
+    <!-- WRITE REVIEW MODAL -->
+    <div class="modal-overlay" id="reviewModalOverlay">
+        <div class="checkout-modal !max-w-md">
+            <button type="button" class="absolute top-4 right-5 text-gray-400 hover:text-gray-700 text-xl" onclick="closeReviewModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-1 text-center">Write a Review</h2>
+            <p class="text-center text-gray-500 text-sm mb-6">Share your experience with Kama-XXX Gold.</p>
+            
+            <div id="reviewSuccessMessage" class="hidden bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4 text-sm text-center">
+                Thank you! Your review has been submitted successfully and is pending approval.
             </div>
-            <h3 class="font-royal text-2xl font-extrabold gold-shine-text">ZEN G VIP PASS</h3>
-            <p class="text-white/80 text-xs sm:text-sm mt-2 leading-relaxed">
-                Unlock unlimited 4096×2160 Cinema 4K streaming on ZEN G with zero ads and Dolby Atmos audio.
+
+            <form id="writeReviewForm" onsubmit="submitReview(event)">
+                <div class="space-y-4 mb-6">
+                    <!-- Star Rating Input -->
+                    <div class="text-center">
+                        <label class="block text-xs font-semibold text-gray-600 mb-2">Overall Rating *</label>
+                        <div class="star-rating-input">
+                            <input type="radio" id="star5" name="rating" value="5" required/><label for="star5" title="5 stars"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4"/><label for="star4" title="4 stars"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3"/><label for="star3" title="3 stars"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2"/><label for="star2" title="2 stars"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1"/><label for="star1" title="1 star"><i class="fa-solid fa-star"></i></label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Your Name *</label>
+                        <input type="text" id="revName" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Phone Number *</label>
+                        <input type="tel" id="revPhone" class="form-input" required pattern="[6-9]\d{9}" placeholder="Will not be published">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Location / City *</label>
+                        <input type="text" id="revLocation" class="form-input" required placeholder="e.g. Delhi">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Your Review *</label>
+                        <textarea id="revText" class="form-input min-h-[80px] resize-none" required placeholder="Tell others what you think about this product..."></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" id="submitRevBtn" class="w-full bg-brand text-white py-3.5 rounded-lg font-bold text-sm tracking-wide uppercase hover:bg-brandHover transition flex justify-center items-center">
+                    <span id="revBtnText">Submit Review</span>
+                    <span id="revBtnLoader" class="hidden"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Submitting...</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL (Order) -->
+    <div class="modal-overlay" id="successModalOverlay">
+        <div class="checkout-modal text-center p-8">
+            <button type="button" class="absolute top-4 right-5 text-gray-400 hover:text-gray-700 text-xl" onclick="closeSuccessModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check text-4xl text-green-500"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-brand mb-2">Order Successful!</h2>
+            <p class="text-gray-500 mb-6">Aapka order successfully place ho gaya hai.</p>
+            
+            <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+                <span class="block text-xs text-yellow-800 uppercase font-bold tracking-wider mb-1">Your Order ID</span>
+                <strong id="displayOrderId" class="text-xl text-brand font-mono">ORD-XXXXXX</strong>
+            </div>
+
+            <p class="text-sm text-gray-500 mb-8 leading-relaxed">
+                Aapke order ki saari details, discreet shipping updates aur tracking link aapko jald hi SMS/WhatsApp aur Email par bhej diye jayenge.
             </p>
-            <div class="my-5 p-4 rounded-2xl bg-lightblack-700 gold-border flex items-center justify-between">
-                <div class="text-left">
-                    <span class="text-xs uppercase tracking-widest text-gold block font-bold">Annual Royal Plan</span>
-                    <span class="text-white text-lg font-extrabold">₹999 / Year</span>
-                </div>
-                <span class="gold-shine-bg text-[11px] px-3 py-1 rounded-full uppercase font-extrabold">Best Value</span>
-            </div>
-            <button type="button" onclick="activateVip()" class="tv-focusable w-full gold-shine-bg py-3.5 rounded-2xl text-sm uppercase tracking-wider">
-                Activate Golden Membership
-            </button>
+            
+            <button type="button" class="w-full bg-brand text-white py-3.5 rounded-lg font-bold text-sm tracking-wide uppercase hover:bg-brandHover" onclick="window.location.href='trackorder.html'">Track Your Order</button>
         </div>
     </div>
 
-    <!-- ==================== 9. NOTIFICATION TOAST ==================== -->
-    <div id="toastBox" class="toast-safe-top fixed right-4 lg:right-8 z-[80] hidden glass-surface gold-border px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 transition-all">
-        <i class="fa-solid fa-circle-check text-gold text-base"></i>
-        <span id="toastMessage" class="text-white text-xs sm:text-sm font-semibold">Playing Show in 4K!</span>
-    </div>
+    <!-- TOAST NOTIFICATION -->
+    <div id="uiToast" class="toast-notification"></div>
 
-    <!-- ==================== JAVASCRIPT APPLICATION ENGINE ==================== -->
+    <!-- FOOTER (Original Footer Style Maintained) -->
+    <footer class="bg-brand text-white pt-16 pb-24 md:pb-8 mt-12 rounded-t-[2.5rem] relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-white/10 pb-12 mb-8">
+                <div class="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
+                    <div class="flex items-center gap-2 mb-6">
+                        <img src="sukh.png" alt="Sukh Icon" class="footer-logo-img-icon w-8 h-8">
+                        <img src="sukhname.png" alt="Sukh Name" class="footer-logo-name-img h-6">
+                    </div>
+                    <p class="text-sm text-white/80 leading-relaxed mb-6 max-w-xs font-light">Crafting pure, botanical wellness through ancient Ayurvedic wisdom and modern science to support your daily vitality.</p>
+                    <div class="text-xs text-white/70 leading-relaxed mb-6">
+                        <strong class="text-gold font-semibold text-sm block mb-1">Sukh Healthcare</strong>
+                        House No 23/786, Krishna Nagar,<br>
+                        Near Hindu Vidya Peeth School, Kath Mandi,<br>
+                        Sonipat, Haryana 131001, India<br>
+                        Email: healthcaresukh@gmail.com<br>
+                        Phone: +91-9306027053
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-3 md:col-start-7 flex flex-col items-center md:items-start text-center md:text-left">
+                    <h4 class="text-sm font-semibold text-white/50 uppercase tracking-widest mb-6">Explore</h4>
+                    <div class="flex flex-col gap-3">
+                        <a href="#" class="text-sm text-white/80 hover:text-white transition">Shop Wellness</a>
+                        <a href="trackorder.html" class="text-sm text-white/80 hover:text-white transition">Track Order</a>
+                        <a href="about-us.html" class="text-sm text-white/80 hover:text-white transition">About Us</a>
+                        <a href="contact-us.html" class="text-sm text-white/80 hover:text-white transition">Contact Us</a>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-3 flex flex-col items-center md:items-start text-center md:text-left">
+                    <h4 class="text-sm font-semibold text-white/50 uppercase tracking-widest mb-6">Legal & Policies</h4>
+                    <div class="flex flex-col gap-3">
+                        <a href="terms-and-conditions.html" class="text-sm text-white/80 hover:text-white transition">Terms & Conditions</a>
+                        <a href="privacy-policy.html" class="text-sm text-white/80 hover:text-white transition">Privacy Policy</a>
+                        <a href="refund-and-cancellation.html" class="text-sm text-white/80 hover:text-white transition">Refund & Cancellation</a>
+                        <a href="shipping-and-delivery-policy.html" class="text-sm text-white/80 hover:text-white transition">Shipping & Delivery</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-[10px] sm:text-xs text-white/40 leading-relaxed mb-6 border-b border-white/10 pb-6 max-w-4xl mx-auto">
+                <strong>Disclaimer:</strong> The statements regarding these products have not been evaluated by the Food and Drug Administration or Ayush Ministry. These products are dietary supplements and are not intended to diagnose, treat, cure, or prevent any disease. Always consult with a qualified healthcare professional prior to beginning any diet, exercise program, or dietary supplement. Results may vary from person to person.
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/60">
+                <p>&copy; 2026 SukhHealthcare.com All rights reserved.</p>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i> Secure Payments via Razorpay</div>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        /**
-         * 1. ANDROID WEBVIEW NATIVE BRIDGE HELPERS
-         * - Call window.setAndroidSafeArea(topPx, bottomPx) from Android WebView if injecting system bar insets manually.
-         * - Call window.handleAndroidBack() from Android Activity's onBackPressed() to close overlays before exiting app.
-         */
-        window.setAndroidSafeArea = function (topPx = 0, bottomPx = 0) {
-            try {
-                document.documentElement.style.setProperty("--safe-top", `${topPx}px`);
-                document.documentElement.style.setProperty("--safe-bottom", `${bottomPx}px`);
-            } catch (err) {
-                console.error("Failed to set Android safe area:", err);
-            }
-        };
+        // ============================================
+        // GOOGLE SHEET URL & CONSTANTS
+        // ============================================
+        const GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx3AUe6p-UdlQ1B_L4ZfEv3kiGcI1Tjh_mgNKO5MokTIua0lbY7wZVUHAyKKplvU7w/exec";
+        
+        // As requested: Total 498. Calculation: Base + 18% GST (9% CGST, 9% IGST)
+        // Let Total = 498. Then Base = 498 / 1.18 = 422.033...
+        const basePricePerUnit = 422.03; 
+        const targetTotalPerUnit = 498.00;
 
-        window.handleAndroidBack = function () {
-            const reelModal = document.getElementById("reelPopupModal");
-            if (reelModal && !reelModal.classList.contains("hidden")) {
-                closeReelPopup();
-                return true;
-            }
-            const searchModal = document.getElementById("searchModal");
-            if (searchModal && !searchModal.classList.contains("hidden")) {
-                closeSearchModal();
-                return true;
-            }
-            const vipModal = document.getElementById("vipModal");
-            if (vipModal && !vipModal.classList.contains("hidden")) {
-                closeVipModal();
-                return true;
-            }
-            return false;
-        };
-
-        /**
-         * 2. LIVE SYSTEM CLOCK & SCROLL HELPER
-         */
-        function updateSystemClock() {
-            const clockEl = document.getElementById("tvSystemClock");
-            if (!clockEl) return;
-            const now = new Date();
-            clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        // ============================================
+        // GALLERY SYSTEM (Thumbnails + Swipe)
+        // ============================================
+        const productImages = ['kama-xxx-initial.webp', 'kama-xxx-one.webp', 'kama-xxx-two.webp', 'kama-xxx-three.webp', 'kama-xxx-four.webp'];
+        let activeImageIndex = 0;
+        let autoSlideInterval;
+        
+        function changeGalleryImage(index) { 
+            activeImageIndex = index; 
+            updateGalleryUI(); 
+            resetAutoSlide();
         }
-
-        function scrollMainToTop() {
-            const scrollArea = document.getElementById("mainScrollArea");
-            if (scrollArea) {
-                scrollArea.scrollTo({ top: 0, behavior: "smooth" });
+        
+        function updateGalleryUI() {
+            const mainImg = document.getElementById('mainImage');
+            if(mainImg) { 
+                mainImg.style.opacity = '0.5'; 
+                setTimeout(() => { 
+                    mainImg.src = productImages[activeImageIndex]; 
+                    mainImg.style.opacity = '1'; 
+                }, 150); 
             }
-        }
-
-        /**
-         * 3. COMPLETE TAB-WISE 4K CATALOG (PRESERVES ALL ORIGINAL CATEGORIES & LINKS)
-         * Watch Now button links directly to the HTML page defined in hero.watchUrl for each tab.
-         */
-        const categoryScreensData = {
-            "web-series": {
-                label: "Web Series",
-                hero: {
-                    badge: "#1 Trending Series",
-                    category: "Web Series • Royal • UHD",
-                    rating: "9.8",
-                    title: "DYNASTY OF LIGHT",
-                    desc: "Experience true 4096×2160 cinema resolution. In an empire ruled by the Golden Dynasty, rival heirs clash across eight gripping episodes to reclaim the eternal throne.",
-                    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-                    posterUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=85",
-                    watchUrl: "watch-series.html"
-                },
-                sections: [
-                    {
-                        id: "ws-section-1",
-                        heading: "TRENDING WEB SERIES",
-                        viewAllUrl: "web-series-trending.html",
-                        shows: [
-                            { title: "DYNASTY OF LIGHT", rating: "9.8", Category: "Web Series • Royal", thumb: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80", pageUrl: "series-1.html" },
-                            { title: "BLACK VELVET SYNDICATE", rating: "9.5", Category: "Web Series • Crime", thumb: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80", pageUrl: "series-2.html" },
-                            { title: "SOLARIS EXPEDITION", rating: "9.7", Category: "Web Series • Space", thumb: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", pageUrl: "series-3.html" },
-                            { title: "SYMPHONY OF GOLD", rating: "9.6", Category: "Web Series • Drama", thumb: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80", pageUrl: "series-4.html" },
-                            { title: "CROWN OF SHADOWS", rating: "9.4", Category: "Web Series • Royal", thumb: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80", pageUrl: "series-1.html" },
-                            { title: "GOLDEN HORIZON", rating: "9.7", Category: "Web Series • Sci-Fi", thumb: "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=600&q=80", pageUrl: "series-3.html" }
-                        ]
-                    },
-                    {
-                        id: "ws-section-2",
-                        heading: "CRIME & THRILLER ORIGINALS",
-                        viewAllUrl: "web-series-crime.html",
-                        shows: [
-                            { title: "CARTEL OF CROWN", rating: "9.4", Category: "Web Series • Thriller", thumb: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=600&q=80", pageUrl: "series-5.html" },
-                            { title: "SHADOW PROTOCOL", rating: "9.6", Category: "Web Series • Spy", thumb: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80", pageUrl: "series-6.html" },
-                            { title: "THE OBSIDIAN COURT", rating: "9.3", Category: "Web Series • Legal", thumb: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=600&q=80", pageUrl: "series-7.html" },
-                            { title: "MIDNIGHT HEIRS", rating: "9.5", Category: "Web Series • Mystery", thumb: "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80", pageUrl: "series-8.html" },
-                            { title: "CRIMSON DOSSIER", rating: "9.4", Category: "Web Series • Crime", thumb: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80", pageUrl: "series-5.html" }
-                        ]
-                    },
-                    {
-                        id: "ws-section-3",
-                        heading: "4K SCI-FI & EPIC SAGAS",
-                        viewAllUrl: "web-series-scifi.html",
-                        shows: [
-                            { title: "NEBULA CHRONICLES", rating: "9.9", Category: "Web Series • Sci-Fi", thumb: "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80", pageUrl: "series-9.html" },
-                            { title: "EMPIRE OF DUNE", rating: "9.7", Category: "Web Series • Epic", thumb: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80", pageUrl: "series-10.html" },
-                            { title: "VALHALLA RISING", rating: "9.4", Category: "Web Series • Action", thumb: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80", pageUrl: "series-11.html" },
-                            { title: "AURA REBORN", rating: "9.8", Category: "Web Series • Fantasy", thumb: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80", pageUrl: "series-12.html" }
-                        ]
-                    }
-                ]
-            },
-
-            "short-films": {
-                label: "Short Film",
-                hero: {
-                    badge: "#1 Trending Short Film",
-                    category: "Short Film • Sci-Fi • UHD",
-                    rating: "9.8",
-                    title: "CHRONICLES OF GOLD",
-                    desc: "A breathtaking 18-minute 4096×2160 short masterpiece. One lone guardian enters the sunken golden vault to unlock humanity's final memory.",
-                    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
-                    posterUrl: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1920&q=85",
-                    watchUrl: "watch-short-film.html"
-                },
-                sections: [
-                    {
-                        id: "sf-section-1",
-                        heading: "TRENDING SHORT FILMS",
-                        viewAllUrl: "short-films.html",
-                        shows: [
-                            { title: "THE GOLDEN EMPIRE", rating: "9.8", Category: "Short Film • Drama", thumb: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-1.html" },
-                            { title: "SHADOW OF THE CROWN", rating: "9.5", Category: "Short Film • Mystery", thumb: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-2.html" },
-                            { title: "AURA OF ETERNITY", rating: "9.7", Category: "Short Film • Sci-Fi", thumb: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-3.html" },
-                            { title: "KNIGHTS OF VALHALLA", rating: "9.4", Category: "Short Film • Action", thumb: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-4.html" }
-                        ]
-                    },
-                    {
-                        id: "sf-section-2",
-                        heading: "AWARD-WINNING SHORTS",
-                        viewAllUrl: "short-films-awards.html",
-                        shows: [
-                            { title: "LAST TRAIN TO PARIS", rating: "9.6", Category: "Short Film • Romance", thumb: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-5.html" },
-                            { title: "EMBER & ASH", rating: "9.5", Category: "Short Film • Indie", thumb: "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-6.html" },
-                            { title: "GLASS HORIZON", rating: "9.7", Category: "Short Film • Sci-Fi", thumb: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-7.html" },
-                            { title: "VELVET MIRAGE", rating: "9.3", Category: "Short Film • Drama", thumb: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-8.html" }
-                        ]
-                    },
-                    {
-                        id: "sf-section-3",
-                        heading: "10-MINUTE THRILLER SHORTS",
-                        viewAllUrl: "short-films-thriller.html",
-                        shows: [
-                            { title: "THE LOCKED ROOM", rating: "9.5", Category: "Short Film • Suspense", thumb: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-9.html" },
-                            { title: "ZERO HOUR", rating: "9.4", Category: "Short Film • Thriller", thumb: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-10.html" },
-                            { title: "RED CORRIDOR", rating: "9.6", Category: "Short Film • Horror", thumb: "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-11.html" },
-                            { title: "CHECKMATE", rating: "9.2", Category: "Short Film • Mystery", thumb: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=600&q=80", pageUrl: "short-film-12.html" }
-                        ]
-                    }
-                ]
-            },
-
-            "movies": {
-                label: "Movies",
-                hero: {
-                    badge: "#1 Premiere Movie",
-                    category: "Movie • Heist • Action • UHD",
-                    rating: "9.6",
-                    title: "MIDNIGHT IN MONACO",
-                    desc: "A high-stakes 4K Ultra HD blockbuster. When a royal diamond disappears from the Grand Casino, an elite mastermind has only one night to outrun Interpol.",
-                    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-                    posterUrl: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=1920&q=85",
-                    watchUrl: "watch-movie.html"
-                },
-                sections: [
-                    {
-                        id: "mv-section-1",
-                        heading: "4096×2160 PREMIERE MOVIES",
-                        viewAllUrl: "movies.html",
-                        shows: [
-                            { title: "MIDNIGHT IN MONACO", rating: "9.6", Category: "Movie • Heist", thumb: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-1.html" },
-                            { title: "SULTANATE OF SANDS", rating: "9.3", Category: "Movie • History", thumb: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-2.html" },
-                            { title: "CYBER GOLD 2099", rating: "9.9", Category: "Movie • Action", thumb: "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-3.html" },
-                            { title: "THE ROYAL GAMBIT", rating: "9.2", Category: "Movie • Thriller", thumb: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-4.html" }
-                        ]
-                    },
-                    {
-                        id: "mv-section-2",
-                        heading: "BLOCKBUSTER ACTION & SCI-FI",
-                        viewAllUrl: "movies-action.html",
-                        shows: [
-                            { title: "IRON LEGACY", rating: "9.5", Category: "Movie • Action", thumb: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-5.html" },
-                            { title: "ORBITAL ECLIPSE", rating: "9.7", Category: "Movie • Space", thumb: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-6.html" },
-                            { title: "PHANTOM SOVEREIGN", rating: "9.4", Category: "Movie • Spy", thumb: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-7.html" },
-                            { title: "NEON EMPIRE", rating: "9.8", Category: "Movie • Cyberpunk", thumb: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-8.html" }
-                        ]
-                    },
-                    {
-                        id: "mv-section-3",
-                        heading: "GOLDEN CINEMA MASTERPIECES",
-                        viewAllUrl: "movies-classics.html",
-                        shows: [
-                            { title: "SONATA OF DUSK", rating: "9.5", Category: "Movie • Musical", thumb: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-9.html" },
-                            { title: "CRIMSON CURTAIN", rating: "9.6", Category: "Movie • Drama", thumb: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-10.html" },
-                            { title: "CROWN OF WINTER", rating: "9.3", Category: "Movie • Epic", thumb: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-11.html" },
-                            { title: "THE LAST ALCHEMIST", rating: "9.7", Category: "Movie • Fantasy", thumb: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80", pageUrl: "movie-12.html" }
-                        ]
-                    }
-                ]
-            },
-
-            "hots": {
-                label: "Hots",
-                hero: {
-                    badge: "#1 Trending Hots",
-                    category: "Hots • Exclusive • UHD",
-                    rating: "9.7",
-                    title: "ECHOES OF FIRE",
-                    desc: "Pure intensity in 4096×2160. Experience ZEN G's boldest 4K exclusive originals crafted with breathtaking cinematography and unstoppable drama.",
-                    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-                    posterUrl: "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1920&q=85",
-                    watchUrl: "watch-hots.html"
-                },
-                sections: [
-                    {
-                        id: "ht-section-1",
-                        heading: "TRENDING HOTS",
-                        viewAllUrl: "hots.html",
-                        shows: [
-                            { title: "ECHOES OF FIRE", rating: "9.7", Category: "Hots • Exclusive", thumb: "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-1.html" },
-                            { title: "THE UNSPOKEN VOW", rating: "9.4", Category: "Hots • Drama", thumb: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-2.html" },
-                            { title: "SPARK OF GOLD", rating: "9.6", Category: "Hots • Art", thumb: "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-3.html" },
-                            { title: "WHISPERS OF NIGHT", rating: "9.5", Category: "Hots • Noir", thumb: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-4.html" }
-                        ]
-                    },
-                    {
-                        id: "ht-section-2",
-                        heading: "ZEN G HOTS ORIGINALS",
-                        viewAllUrl: "hots-originals.html",
-                        shows: [
-                            { title: "DRIFTING HORIZONS", rating: "9.8", Category: "Hots • Romance", thumb: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-5.html" },
-                            { title: "SHADOW & LIGHT", rating: "9.5", Category: "Hots • Classic", thumb: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-6.html" },
-                            { title: "VELVET DESIRE", rating: "9.6", Category: "Hots • Drama", thumb: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-7.html" },
-                            { title: "MIDNIGHT SYMPHONY", rating: "9.7", Category: "Hots • Bold", thumb: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-8.html" }
-                        ]
-                    },
-                    {
-                        id: "ht-section-3",
-                        heading: "4K HOTS SPECIALS",
-                        viewAllUrl: "hots-specials.html",
-                        shows: [
-                            { title: "THE CLOCKMAKER", rating: "9.4", Category: "Hots • Mystery", thumb: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-9.html" },
-                            { title: "SOLITUDE 2049", rating: "9.6", Category: "Hots • Sci-Fi", thumb: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-10.html" },
-                            { title: "GOLDEN DUST", rating: "9.5", Category: "Hots • Thriller", thumb: "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-11.html" },
-                            { title: "THE LAST FRAME", rating: "9.8", Category: "Hots • Featured", thumb: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80", pageUrl: "hots-12.html" }
-                        ]
-                    }
-                ]
-            }
-        };
-
-        let currentActiveTab = "hots";
-        const watchlistSet = new Set();
-
-        /**
-         * 4. SWITCH CATEGORY TAB (SYNCS BOTH MOBILE BOTTOM BAR & TV LEFT RAIL)
-         */
-        function switchCategoryTab(tabKey, shouldScrollTop = true) {
-            try {
-                const screenData = categoryScreensData[tabKey];
-                if (!screenData) return;
-
-                const reelModal = document.getElementById("reelPopupModal");
-                if (reelModal && !reelModal.classList.contains("hidden")) {
-                    closeReelPopup();
-                }
-
-                currentActiveTab = tabKey;
-
-                // Sync Active State on both Mobile Bottom Nav and Desktop/TV Side Rail
-                document.querySelectorAll(".nav-btn[data-tab]").forEach((btn) => {
-                    if (btn.getAttribute("data-tab") === tabKey) {
-                        btn.classList.add("active-nav");
-                    } else {
-                        btn.classList.remove("active-nav");
-                    }
-                });
-
-                const pillEl = document.getElementById("activeCategoryPill");
-                if (pillEl) pillEl.textContent = screenData.label;
-
-                // Update Hero 4K Cinema Stage (Null-safe so missing hero text tags never break card rendering)
-                const hero = screenData.hero;
-                const video = document.getElementById("heroVideo");
-                const source = document.getElementById("heroVideoSource");
-
-                const heroBadgeEl = document.getElementById("heroBadge");
-                if (heroBadgeEl) heroBadgeEl.textContent = hero.badge;
-
-                const heroCategoryEl = document.getElementById("heroCategory");
-                if (heroCategoryEl) heroCategoryEl.textContent = hero.category;
-
-                const heroRatingEl = document.getElementById("heroRating");
-                if (heroRatingEl) heroRatingEl.textContent = hero.rating || "9.8";
-
-                const heroTitleEl = document.getElementById("heroTitle");
-                if (heroTitleEl) heroTitleEl.textContent = hero.title;
-
-                const heroDescEl = document.getElementById("heroDesc");
-                if (heroDescEl) heroDescEl.textContent = hero.desc;
-
-                const heroWatchNowLink = document.getElementById("heroWatchNowLink");
-                if (heroWatchNowLink) heroWatchNowLink.setAttribute("href", hero.watchUrl);
-
-                syncWatchlistButton(hero.title);
-
-                if (video && source) {
-                    video.poster = hero.posterUrl;
-                    if (source.getAttribute("src") !== hero.videoUrl) {
-                        source.setAttribute("src", hero.videoUrl);
-                        video.load();
-                    }
-                    video.play().catch(() => {});
-                }
-
-                // Render Content Rails
-                renderSections(screenData.sections);
-
-                // Smooth Transition
-                const mainEl = document.getElementById("home");
-                if (mainEl) {
-                    mainEl.classList.remove("tab-fade-in");
-                    void mainEl.offsetWidth;
-                    mainEl.classList.add("tab-fade-in");
-                }
-
-                if (shouldScrollTop) {
-                    scrollMainToTop();
-                }
-            } catch (error) {
-                console.error("Error switching category screen:", error);
-            }
-        }
-
-        /**
-         * 5. RENDER HORIZONTAL 4K RAILS (ADAPTIVE CARD SIZING FROM PHONE TO 300" 4K PROJECTOR)
-         */
-        function renderSections(sectionsList) {
-            const container = document.getElementById("ottSectionsContainer");
-            if (!container || !sectionsList) return;
-
-            container.innerHTML = "";
-
-            sectionsList.forEach((section, rowIndex) => {
-                if (!section.shows || section.shows.length === 0) return;
-
-                const sectionEl = document.createElement("section");
-                sectionEl.id = section.id;
-                sectionEl.className = "space-y-3.5 relative group/row";
-
-                const railId = `rail-track-${section.id}`;
-
-                const headingHTML = `
-                    <div class="flex items-center justify-between px-1">
-                        <div class="flex items-center space-x-3">
-                            <span class="w-1.5 h-6 rounded-full gold-shine-bg"></span>
-                            <h2 class="font-royal text-sm sm:text-lg lg:text-xl font-extrabold tracking-wider gold-shine-text uppercase">
-                                ${section.heading}
-                            </h2>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <!-- Desktop / Projector Left Arrow -->
-                            <button type="button" onclick="scrollRailHorizontal('${railId}', -1)" aria-label="Scroll Left" class="tv-focusable hidden lg:flex w-8 h-8 rounded-full glass-pill items-center justify-center text-white/75 hover:text-gold hover:border-gold/50 transition" data-nav-row="${rowIndex}">
-                                <i class="fa-solid fa-chevron-left text-xs"></i>
-                            </button>
-                            <!-- Non-Navigating Scroll Indicator / Horizontal Scroll Trigger (Remote OK on TV/Projector & Tap on Phone) -->
-                            <button type="button" onclick="scrollRailHorizontal('${railId}', 1)" aria-label="Scroll Right to View More" class="tv-focusable flex items-center space-x-1.5 text-xs font-bold text-gold hover:text-gold-light glass-pill px-3 py-1.5 rounded-full transition group" data-nav-row="${rowIndex}">
-                                <span>View All</span>
-                                <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-
-                let cardsHTML = `
-                    <div id="${railId}" class="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-4 lg:gap-5 pb-3 pt-1.5 px-1 no-scrollbar scroll-smooth">
-                `;
-
-                section.shows.forEach((show, colIndex) => {
-                    cardsHTML += `
-                        <a href="${show.pageUrl}"
-                           data-nav-row="${rowIndex}"
-                           data-nav-col="${colIndex}"
-                           class="tv-focusable thumbnail-card group cursor-pointer flex flex-col rounded-2xl overflow-hidden bg-lightblack-700 gold-border flex-shrink-0 w-[39vw] min-w-[140px] sm:w-[27vw] md:w-[22vw] lg:w-[16.5rem] xl:w-[17.5rem] max-w-[290px]">
-
-                            <!-- POSTER THUMBNAIL -->
-                            <div class="relative aspect-[3/4] w-full flex-shrink-0 overflow-hidden bg-lightblack-800">
-                                <img
-                                    src="${show.thumb}"
-                                    alt="${show.title}"
-                                    loading="lazy"
-                                    onerror="this.src='https://placehold.co/600x800/15151C/D4AF37?text=4K+SHOW'"
-                                    class="w-full h-full object-cover group-hover:scale-110 group-focus-visible:scale-110 transition-transform duration-700 brightness-90 group-hover:brightness-100"
-                                >
-
-                                <div class="absolute inset-0 bg-gradient-to-t from-lightblack-950 via-transparent to-lightblack-950/35"></div>
-
-                                <!-- 4K UHD Chip Top-Left -->
-                                <div class="absolute top-2 left-2">
-                                    <span class="bg-lightblack-950/80 backdrop-blur-md text-gold-light text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-gold/30 tracking-wider">4K</span>
-                                </div>
-
-                                <!-- Rating Badge Top-Right -->
-                                <div class="absolute top-2 right-2">
-                                    <span class="bg-lightblack-950/85 backdrop-blur-md text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center space-x-1 border border-gold/30">
-                                        <i class="fa-solid fa-star text-gold text-[8px] sm:text-[9px]"></i>
-                                        <span>${show.rating}</span>
-                                    </span>
-                                </div>
-
-                                <!-- Hover / TV Focus Play Overlay -->
-                                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 bg-lightblack-950/35 backdrop-blur-[1px]">
-                                    <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-full gold-shine-bg flex items-center justify-center shadow-2xl transform scale-75 group-hover:scale-100 group-focus-visible:scale-100 transition-transform duration-300">
-                                        <i class="fa-solid fa-play text-lightblack-950 text-sm sm:text-base ml-0.5"></i>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- METADATA FOOTER BAR -->
-                            <div class="bg-lightblack-800 group-hover:bg-lightblack-700 border-t border-gold/25 py-2.5 px-2.5 sm:px-3.5 transition-colors">
-                                <h3 class="text-[11px] sm:text-xs lg:text-sm font-extrabold tracking-wide text-white group-hover:text-gold-light truncate uppercase">
-                                    ${show.title}
-                                </h3>
-                                <p class="text-[9px] sm:text-[10px] text-white/55 truncate mt-0.5 font-medium">
-                                    ${show.Category}
-                                </p>
-                            </div>
-                        </a>
-                    `;
-                });
-
-                cardsHTML += `</div>`;
-                sectionEl.innerHTML = headingHTML + cardsHTML;
-                container.appendChild(sectionEl);
+            
+            // Update Thumbnails
+            const thumbs = document.querySelectorAll('.thumb-img');
+            thumbs.forEach((thumb, idx) => { 
+                if (idx === activeImageIndex) thumb.classList.add('active'); 
+                else thumb.classList.remove('active'); 
             });
-        }
-
-        function scrollRailHorizontal(railId, direction) {
-            const rail = document.getElementById(railId);
-            if (!rail) return;
-            const step = Math.max(rail.clientWidth * 0.72, 240);
-            const maxScroll = rail.scrollWidth - rail.clientWidth;
-
-            if (direction > 0 && rail.scrollLeft >= maxScroll - 8) {
-                rail.scrollTo({ left: 0, behavior: "smooth" });
-            } else if (direction < 0 && rail.scrollLeft <= 8) {
-                rail.scrollTo({ left: maxScroll, behavior: "smooth" });
-            } else {
-                rail.scrollBy({ left: direction * step, behavior: "smooth" });
+            
+            // Scroll thumbnail smoothly without causing page to jump
+            const thumbsContainer = document.getElementById('thumbnailsContainer');
+            if(thumbsContainer && thumbs[activeImageIndex]) {
+                const thumb = thumbs[activeImageIndex];
+                const scrollLeft = thumb.offsetLeft - (thumbsContainer.offsetWidth / 2) + (thumb.offsetWidth / 2);
+                thumbsContainer.scrollTo({ left: scrollLeft, behavior: 'smooth' });
             }
         }
 
-        /**
-         * 7. HERO CONTROLS (AUDIO TOGGLE & MY LIST)
-         */
-        function toggleHeroAudio() {
-            const video = document.getElementById("heroVideo");
-            const icon = document.getElementById("heroAudioIcon");
-            if (!video || !icon) return;
-            video.muted = !video.muted;
-            icon.className = `fa-solid ${video.muted ? "fa-volume-xmark" : "fa-volume-high"} text-sm sm:text-base`;
-            showToast(video.muted ? "Preview Audio Muted" : "4K Preview Sound On");
+        function startAutoSlide() {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => {
+                activeImageIndex = (activeImageIndex + 1) % productImages.length;
+                updateGalleryUI();
+            }, 4000); // Slower for premium feel
         }
 
-        function toggleHeroWatchlist() {
-            const titleEl = document.getElementById("heroTitle");
-            const fallbackTitle = categoryScreensData[currentActiveTab]?.hero?.title || "Show";
-            const title = titleEl ? titleEl.textContent.trim() : fallbackTitle;
-            if (watchlistSet.has(title)) {
-                watchlistSet.delete(title);
-                showToast(`Removed "${title}" from My List`);
-            } else {
-                watchlistSet.add(title);
-                showToast(`Added "${title}" to My List`);
+        function resetAutoSlide() {
+            if (autoSlideInterval) {
+                clearInterval(autoSlideInterval);
+                startAutoSlide();
             }
-            syncWatchlistButton(title);
         }
 
-        function syncWatchlistButton(title) {
-            const icon = document.getElementById("heroWatchlistIcon");
-            const text = document.getElementById("heroWatchlistText");
-            if (!icon || !text) return;
-            const added = watchlistSet.has(title);
-            icon.className = `fa-solid ${added ? "fa-check text-emerald-400" : "fa-plus text-gold"}`;
-            text.textContent = added ? "In My List" : "My List";
+        // Swipe Support
+        const swipeContainer = document.getElementById('swipeContainer');
+        if(swipeContainer) {
+            let touchStartX = 0; let touchEndX = 0;
+            swipeContainer.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            swipeContainer.addEventListener('touchend', e => { touchEndX = e.changedTouches[0].screenX; handleSwipeGestures(); }, { passive: true });
+            function handleSwipeGestures() {
+                const swipeThreshold = 50; 
+                if (touchEndX < touchStartX - swipeThreshold) { activeImageIndex = (activeImageIndex + 1) % productImages.length; updateGalleryUI(); resetAutoSlide(); }
+                if (touchEndX > touchStartX + swipeThreshold) { activeImageIndex = (activeImageIndex - 1 + productImages.length) % productImages.length; updateGalleryUI(); resetAutoSlide(); }
+            }
         }
 
-        /**
-         * 8. UNIVERSAL SEARCH MODAL (SEARCH ACROSS ALL 4 CATEGORIES)
-         */
-        function getAllCatalogShows() {
-            const seen = new Set();
-            const all = [];
-            Object.values(categoryScreensData).forEach((cat) => {
-                cat.sections.forEach((sec) => {
-                    sec.shows.forEach((show) => {
-                        if (!seen.has(show.title)) {
-                            seen.add(show.title);
-                            all.push(show);
-                        }
-                    });
-                });
+        // ============================================
+        // TABS SYSTEM
+        // ============================================
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            btnElement.classList.add('active');
+        }
+
+        // ============================================
+        // QUANTITY, CART & GST PRICE LOGIC
+        // ============================================
+        let currentQty = 1;
+        let cartCount = 0;
+        let finalPayableAmount = targetTotalPerUnit; // Default for Qty 1
+
+        window.updateQty = function(change) {
+            currentQty += change; 
+            if(currentQty < 1) currentQty = 1; 
+            if(currentQty > 10) currentQty = 10;
+            const qtyInput = document.getElementById('productQty'); 
+            if(qtyInput) qtyInput.value = currentQty; 
+            calculateTotal();
+        };
+
+        function calculateTotal() {
+            let totalBase = basePricePerUnit * currentQty;
+            let gstComponent = totalBase * 0.09; // 9% for CGST and 9% for IGST
+            finalPayableAmount = targetTotalPerUnit * currentQty; // Exact Math to avoid JS float precision issues
+
+            // Update Modal UI
+            document.getElementById('modalBasePrice').innerText = '₹' + totalBase.toFixed(2);
+            document.getElementById('modalIgst').innerText = '₹' + gstComponent.toFixed(2);
+            document.getElementById('modalCgst').innerText = '₹' + gstComponent.toFixed(2);
+            document.getElementById('modalTotalDisp').innerText = '₹' + finalPayableAmount.toFixed(2);
+            document.getElementById('btnPayAmount').innerText = '₹' + finalPayableAmount.toFixed(2);
+            
+            const qtyDisplay = document.getElementById('checkoutQtyDisplay');
+            if(qtyDisplay) qtyDisplay.innerText = 'Qty: ' + currentQty;
+        }
+
+        function addToCart() {
+            cartCount += currentQty;
+            document.getElementById('cartBadge').innerText = cartCount;
+            document.getElementById('cartBadgeMobile').innerText = cartCount;
+            showNotification("Added to Cart Successfully!");
+        }
+
+        // ============================================
+        // FAQ ACCORDION
+        // ============================================
+        window.toggleFaq = function(btn) {
+            const content = btn.nextElementSibling;
+            const isActive = btn.classList.contains('active');
+            
+            document.querySelectorAll('.faq-btn').forEach(b => {
+                b.classList.remove('active');
+                b.nextElementSibling.style.maxHeight = null;
             });
-            return all;
+
+            if (!isActive) {
+                btn.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        };
+
+        // ============================================
+        // SMART STICKY BAR OBSERVER
+        // ============================================
+        const observer = new IntersectionObserver((entries) => {
+            const stickyBar = document.getElementById('smartStickyBar');
+            if(entries[0].boundingClientRect.y < 0 && !entries[0].isIntersecting) {
+                stickyBar.classList.remove('translate-y-full');
+            } else {
+                stickyBar.classList.add('translate-y-full');
+            }
+        }, { threshold: 0 });
+        
+        setTimeout(() => {
+            const target = document.getElementById('details');
+            if(target) observer.observe(target);
+        }, 100);
+
+        // ============================================
+        // TOAST NOTIFICATION
+        // ============================================
+        function showNotification(message) {
+            const toast = document.getElementById('uiToast');
+            if(toast) { toast.innerText = message; toast.classList.add('show'); setTimeout(() => { toast.classList.remove('show'); }, 3000); }
         }
 
-        function openSearchModal() {
-            const modal = document.getElementById("searchModal");
-            const input = document.getElementById("globalSearchInput");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            runGlobalSearch(input.value || "");
-            setTimeout(() => input.focus(), 60);
-        }
+        // ============================================
+        // MODALS HANDLING
+        // ============================================
+        window.openCheckoutModal = function() {
+            calculateTotal();
+            const img = document.getElementById('checkoutProductImg');
+            if(img) img.src = productImages[activeImageIndex] || 'kama-xxx-initial.webp';
+            const overlay = document.getElementById('checkoutModalOverlay');
+            if(overlay) { overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        };
 
-        function closeSearchModal() {
-            const modal = document.getElementById("searchModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
+        window.closeCheckoutModal = function() {
+            const overlay = document.getElementById('checkoutModalOverlay');
+            if(overlay) { overlay.classList.remove('active'); document.body.style.overflow = ''; }
+        };
 
-        function clearGlobalSearch() {
-            const input = document.getElementById("globalSearchInput");
-            input.value = "";
-            runGlobalSearch("");
-            input.focus();
-        }
+        window.closeSuccessModal = function() {
+            const overlay = document.getElementById('successModalOverlay');
+            if(overlay) { overlay.classList.remove('active'); document.body.style.overflow = ''; }
+        };
 
-        function runGlobalSearch(query) {
-            const q = (query || "").trim().toLowerCase();
-            const clearBtn = document.getElementById("clearSearchBtn");
-            const heading = document.getElementById("searchResultHeading");
-            const countEl = document.getElementById("searchResultCount");
-            const grid = document.getElementById("searchResultsGrid");
-
-            if (clearBtn) clearBtn.classList.toggle("hidden", q.length === 0);
-
-            const allShows = getAllCatalogShows();
-            const matches = q
-                ? allShows.filter(s => s.title.toLowerCase().includes(q) || s.Category.toLowerCase().includes(q))
-                : allShows.slice(0, 15);
-
-            heading.textContent = q ? `Search Results for "${query}"` : "Popular 4K Catalog";
-            countEl.textContent = `${matches.length} Titles`;
-
-            if (matches.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full glass-pill rounded-2xl p-10 text-center">
-                        <i class="fa-solid fa-magnifying-glass text-gold text-3xl mb-3"></i>
-                        <p class="text-white font-bold">No 4K titles found for "${query}"</p>
-                        <p class="text-white/55 text-xs mt-1">Try searching "Royal", "Sci-Fi", "Movie", or "Hots".</p>
-                    </div>
-                `;
+        document.getElementById('checkoutModalOverlay').addEventListener('click', (e) => { 
+            if(e.target.id === 'checkoutModalOverlay') closeCheckoutModal(); 
+        });
+        
+        // Review Modal Handlers
+        window.openReviewModal = function() {
+            const hasReviewed = localStorage.getItem('sukh_reviewed');
+            if(hasReviewed === 'true') {
+                showNotification("You have already submitted a review. Thank you!");
                 return;
             }
-
-            grid.innerHTML = matches.map(show => `
-                <a href="${show.pageUrl}" class="tv-focusable thumbnail-card group flex flex-col rounded-2xl overflow-hidden bg-lightblack-700 gold-border">
-                    <div class="relative aspect-[3/4] w-full flex-shrink-0 overflow-hidden bg-lightblack-800">
-                        <img src="${show.thumb}" alt="${show.title}" loading="lazy" onerror="this.src='https://placehold.co/600x800/15151C/D4AF37?text=4K+SHOW'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute top-2 right-2 bg-lightblack-950/85 px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-1 border border-gold/30">
-                            <i class="fa-solid fa-star text-gold text-[8px]"></i>${show.rating}
-                        </div>
-                    </div>
-                    <div class="p-2.5 bg-lightblack-800 border-t border-gold/25">
-                        <h4 class="text-xs font-bold text-white truncate uppercase">${show.title}</h4>
-                        <p class="text-[10px] text-white/55 truncate mt-0.5">${show.Category}</p>
-                    </div>
-                </a>
-            `).join("");
-        }
-
-        /**
-         * 9. ANDROID TV / PROJECTOR D-PAD SPATIAL NAVIGATION ENGINE
-         * Supports ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Enter, and Escape/Back
-         * for Google TV remotes, Android Projector remotes & keyboards.
-         */
-        document.addEventListener("keydown", function (e) {
-            const reelModal = document.getElementById("reelPopupModal");
-            const searchModal = document.getElementById("searchModal");
-            const vipModal = document.getElementById("vipModal");
-
-            // ESCAPE / ANDROID TV BACK
-            if (e.key === "Escape") {
-                if (window.handleAndroidBack()) {
-                    e.preventDefault();
-                    return;
-                }
-                // On TV/Desktop, Escape jumps focus back to Left Navigation Rail
-                const railFirst = document.querySelector("#tvSideRail .nav-btn.active-nav");
-                if (railFirst && window.innerWidth >= 1024) {
-                    railFirst.focus();
-                }
-                return;
+            
+            const overlay = document.getElementById('reviewModalOverlay');
+            if(overlay) { 
+                document.getElementById('writeReviewForm').reset();
+                document.getElementById('reviewSuccessMessage').classList.add('hidden');
+                document.getElementById('writeReviewForm').classList.remove('hidden');
+                overlay.classList.add('active'); 
+                document.body.style.overflow = 'hidden'; 
             }
-
-            // Reel Popup Remote Arrow Up / Down
-            if (reelModal && !reelModal.classList.contains("hidden")) {
-                if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    scrollReelBy(1);
-                } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    scrollReelBy(-1);
-                }
-                return;
-            }
-
-            // Do not hijack arrow keys while typing inside Search input
-            if (document.activeElement && document.activeElement.tagName === "INPUT") {
-                return;
-            }
-
-            if ((searchModal && !searchModal.classList.contains("hidden")) ||
-                (vipModal && !vipModal.classList.contains("hidden"))) {
-                return;
-            }
-
-            // Spatial Navigation for Main Stage & Left TV Rail
-            if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
-                handleTvSpatialNavigation(e);
-            }
+        };
+        
+        window.closeReviewModal = function() {
+            const overlay = document.getElementById('reviewModalOverlay');
+            if(overlay) { overlay.classList.remove('active'); document.body.style.overflow = ''; }
+        };
+        
+        document.getElementById('reviewModalOverlay').addEventListener('click', (e) => { 
+            if(e.target.id === 'reviewModalOverlay') closeReviewModal(); 
         });
 
-        function handleTvSpatialNavigation(e) {
-            const focusables = Array.from(document.querySelectorAll("body .tv-focusable")).filter(el => {
-                if (!el.offsetParent) return false; // Skip hidden elements (e.g., mobile bar on desktop)
-                const modalParent = el.closest("#searchModal, #reelPopupModal, #vipModal");
-                return !modalParent;
-            });
-
-            if (focusables.length === 0) return;
-
-            const current = document.activeElement;
-            if (!current || !focusables.includes(current)) {
-                e.preventDefault();
-                const heroPlay = document.getElementById("heroWatchNowLink");
-                (heroPlay || focusables[0]).focus();
+        // ============================================
+        // SUBMIT REVIEW LOGIC
+        // ============================================
+        window.submitReview = async function(e) {
+            e.preventDefault();
+            
+            // Get selected star rating
+            const ratingInput = document.querySelector('input[name="rating"]:checked');
+            if(!ratingInput) {
+                showNotification("Please select a star rating.");
                 return;
             }
-
-            const curRect = current.getBoundingClientRect();
-            const curCx = curRect.left + curRect.width / 2;
-            const curCy = curRect.top + curRect.height / 2;
-
-            let bestCandidate = null;
-            let bestScore = Infinity;
-
-            focusables.forEach(candidate => {
-                if (candidate === current) return;
-                const r = candidate.getBoundingClientRect();
-                const cx = r.left + r.width / 2;
-                const cy = r.top + r.height / 2;
-
-                const dx = cx - curCx;
-                const dy = cy - curCy;
-
-                let isDirectionMatch = false;
-                let primaryDist = 0;
-                let secondaryDist = 0;
-
-                if (e.key === "ArrowRight" && dx > 12) {
-                    isDirectionMatch = true;
-                    primaryDist = dx;
-                    secondaryDist = Math.abs(dy);
-                } else if (e.key === "ArrowLeft" && dx < -12) {
-                    isDirectionMatch = true;
-                    primaryDist = Math.abs(dx);
-                    secondaryDist = Math.abs(dy);
-                } else if (e.key === "ArrowDown" && dy > 12) {
-                    isDirectionMatch = true;
-                    primaryDist = dy;
-                    secondaryDist = Math.abs(dx);
-                } else if (e.key === "ArrowUp" && dy < -12) {
-                    isDirectionMatch = true;
-                    primaryDist = Math.abs(dy);
-                    secondaryDist = Math.abs(dx);
+            const rating = ratingInput.value;
+            const name = document.getElementById('revName').value.trim();
+            const phone = document.getElementById('revPhone').value.trim();
+            const location = document.getElementById('revLocation').value.trim();
+            const text = document.getElementById('revText').value.trim();
+            
+            const btnText = document.getElementById('revBtnText');
+            const btnLoader = document.getElementById('revBtnLoader');
+            const submitBtn = document.getElementById('submitRevBtn');
+            
+            submitBtn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+            btnLoader.classList.add('flex');
+            
+            const reviewData = {
+                action: 'addReview',
+                name: name,
+                phone: phone,
+                location: location,
+                rating: rating,
+                text: text,
+                date: new Date().toISOString()
+            };
+            
+            try {
+                // Sent to Google Sheets via POST (Ensure your GAS is updated to handle 'addReview' action)
+                await fetch(GOOGLE_SCRIPT_WEB_APP_URL, { 
+                    method: 'POST', 
+                    mode: 'no-cors', 
+                    headers: { 'Content-Type': 'text/plain' }, 
+                    body: JSON.stringify(reviewData) 
+                });
+                
+                // Success logic
+                localStorage.setItem('sukh_reviewed', 'true');
+                document.getElementById('writeReviewForm').classList.add('hidden');
+                document.getElementById('reviewSuccessMessage').classList.remove('hidden');
+                
+                // Add to top of live reviews temporarily for UX
+                let starsHtml = ''; 
+                for(let i=0; i<5; i++) { 
+                    if(i < rating) starsHtml += '<i class="fa-solid fa-star"></i>'; 
+                    else starsHtml += '<i class="fa-regular fa-star" style="color: #ddd;"></i>'; 
                 }
-
-                if (!isDirectionMatch) return;
-
-                // Prioritize alignment along the intended axis (Google TV style D-Pad feel)
-                const score = primaryDist + secondaryDist * 2.6;
-                if (score < bestScore) {
-                    bestScore = score;
-                    bestCandidate = candidate;
-                }
-            });
-
-            if (bestCandidate) {
-                e.preventDefault();
-                bestCandidate.focus({ preventScroll: true });
-                bestCandidate.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-            }
-        }
-
-        /**
-         * 10. VIP MODAL & TOAST HELPERS
-         */
-        function openVipModal() {
-            const modal = document.getElementById("vipModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeVipModal() {
-            const modal = document.getElementById("vipModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function activateVip() {
-            closeVipModal();
-            showToast("Crown VIP Activated! Enjoy 4096×2160 Streaming.");
-        }
-
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById("toastBox");
-            const msgEl = document.getElementById("toastMessage");
-            msgEl.textContent = message;
-            toast.classList.remove("hidden");
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add("hidden");
-            }, 3000);
-        }
-
-        /**
-         * 11. NATIVE ZEENS PLAYER (YOUTUBE SHORTS AS NATIVE APP ZEENS)
-         */
-        const reelShortsData = [
-            {
-                ytUrl: "https://www.youtube.com/shorts/aqz-KE-bpKQ",
-                title: "GOLDEN DYNASTY • OFFICIAL TEASER",
-                caption: "Experience pure 4K cinema right inside ZEN G. #OriginalZEENS #4K",
-                likes: "14.2K",
-                pageUrl: "show-1.html"
-            },
-            {
-                ytUrl: "https://www.youtube.com/shorts/YE7VzlLtp-4",
-                title: "SHADOW OF THE CROWN • BEHIND THE SCENES",
-                caption: "Exclusive sneak peek from our upcoming short film! #ShortFilm #Exclusive",
-                likes: "9.8K",
-                pageUrl: "show-2.html"
-            },
-            {
-                ytUrl: "https://www.youtube.com/shorts/ScMzIvxBSi4",
-                title: "CYBER GOLD 2099 • ACTION CLIP",
-                caption: "Watch the full premiere movie only on ZEN G. #Movie #Action",
-                likes: "22.5K",
-                pageUrl: "movie-3.html"
-            }
-        ];
-
-        let reelObserver = null;
-        let isReelMuted = false;
-
-        function extractYouTubeId(url) {
-            if (!url) return "";
-            const regex = /(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-            const match = url.match(regex);
-            return match ? match[1] : url.trim();
-        }
-
-        function buildNativeReelEmbedUrl(videoId, muted) {
-            const muteVal = muted ? 1 : 0;
-            return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=${muteVal}&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1`;
-        }
-
-        function openReelPopup() {
-            const heroVideo = document.getElementById("heroVideo");
-            if (heroVideo && !heroVideo.paused) heroVideo.pause();
-
-            const feed = document.getElementById("reelFeedContainer");
-            feed.innerHTML = reelShortsData.map((reel, idx) => {
-                const videoId = extractYouTubeId(reel.ytUrl);
-                return `
-                    <div class="reel-slide snap-start snap-always relative w-full h-[100dvh] sm:h-[88vh] bg-lightblack-900 overflow-hidden flex items-center justify-center" data-video-id="${videoId}" data-index="${idx}">
-                        <iframe
-                            id="reel-iframe-${idx}"
-                            class="native-reel-iframe"
-                            src=""
-                            allow="autoplay; encrypted-media; picture-in-picture"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                        ></iframe>
-
-                        <div onclick="toggleReelMute(${idx})" class="absolute inset-0 z-10 cursor-pointer bg-gradient-to-t from-lightblack-950/90 via-transparent to-lightblack-950/50"></div>
-
-                        <div class="reel-safe-top absolute left-4 z-20 flex items-center space-x-2 pointer-events-none">
-                            <span class="gold-shine-bg text-[10px] px-2.5 py-1 rounded-full font-extrabold uppercase tracking-widest">
-                                <i class="fa-solid fa-bolt mr-1"></i>ZEENS
-                            </span>
-                            <span class="text-white/90 text-xs font-bold tracking-wider drop-shadow">ZEN G</span>
+                const newRevHtml = `
+                    <div class="border border-green-200 rounded-xl p-5 bg-green-50 shadow-sm flex flex-col justify-between h-full relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-green-500 text-white text-[9px] font-bold px-2 py-1 rounded-bl-lg">PENDING APPROVAL</div>
+                        <div>
+                            <div class="font-bold text-gray-900 mb-1">Your Review</div>
+                            <div class="text-yellow-400 text-sm mb-3">${starsHtml}</div>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">"${text}"</p>
                         </div>
-
-                        <div class="reel-actions-safe-bottom absolute right-3 z-20 flex flex-col items-center space-y-5">
-                            <button type="button" onclick="toggleReelLike(this)" class="flex flex-col items-center group focus:outline-none">
-                                <div class="w-11 h-11 rounded-full bg-lightblack-900/75 backdrop-blur-md gold-border flex items-center justify-center text-white group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-heart text-lg"></i>
-                                </div>
-                                <span class="text-[11px] font-bold text-white mt-1 drop-shadow">${reel.likes}</span>
-                            </button>
-
-                            <button type="button" onclick="toggleReelMute(${idx})" class="reel-mute-btn flex flex-col items-center group focus:outline-none">
-                                <div class="w-11 h-11 rounded-full bg-lightblack-900/75 backdrop-blur-md gold-border flex items-center justify-center text-gold group-hover:scale-110 transition">
-                                    <i class="fa-solid ${isReelMuted ? 'fa-volume-xmark' : 'fa-volume-high'} text-lg"></i>
-                                </div>
-                                <span class="text-[10px] font-bold text-white mt-1 drop-shadow">${isReelMuted ? 'Muted' : 'Sound'}</span>
-                            </button>
-
-                            <button type="button" onclick="shareReel('${reel.title}')" class="flex flex-col items-center group focus:outline-none">
-                                <div class="w-11 h-11 rounded-full bg-lightblack-900/75 backdrop-blur-md gold-border flex items-center justify-center text-white group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-share text-base"></i>
-                                </div>
-                                <span class="text-[10px] font-bold text-white mt-1 drop-shadow">Share</span>
-                            </button>
-
-                            <a href="${reel.pageUrl}" class="flex flex-col items-center group">
-                                <div class="w-11 h-11 rounded-full gold-shine-bg flex items-center justify-center text-lightblack-950 group-hover:scale-110 transition shadow-lg">
-                                    <i class="fa-solid fa-play text-sm ml-0.5"></i>
-                                </div>
-                                <span class="text-[10px] font-bold text-gold-light mt-1 drop-shadow">Full</span>
-                            </a>
-                        </div>
-
-                        <div class="reel-safe-bottom absolute left-4 right-16 z-20 pointer-events-none">
-                            <h4 class="font-royal text-sm sm:text-base font-extrabold gold-shine-text uppercase tracking-wide drop-shadow">
-                                ${reel.title}
-                            </h4>
-                            <p class="text-white/85 text-xs mt-1 line-clamp-2 leading-relaxed drop-shadow">
-                                ${reel.caption}
-                            </p>
+                        <div class="flex items-center justify-between border-t border-green-200 pt-3">
+                            <span class="text-xs font-semibold text-gray-800">${name} (${location})</span>
+                            <span class="text-[10px] bg-green-200 text-green-800 px-2 py-0.5 rounded font-bold"><i class="fa-solid fa-clock mr-1"></i> Under Review</span>
                         </div>
                     </div>
                 `;
-            }).join("");
-
-            const modal = document.getElementById("reelPopupModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-
-            setupReelObserver();
-        }
-
-        function setupReelObserver() {
-            if (reelObserver) reelObserver.disconnect();
-            const feed = document.getElementById("reelFeedContainer");
-            const slides = feed.querySelectorAll(".reel-slide");
-
-            reelObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const idx = entry.target.getAttribute("data-index");
-                    const videoId = entry.target.getAttribute("data-video-id");
-                    const iframe = document.getElementById(`reel-iframe-${idx}`);
-                    if (!iframe) return;
-
-                    if (entry.isIntersecting) {
-                        const targetUrl = buildNativeReelEmbedUrl(videoId, isReelMuted);
-                        if (iframe.src !== targetUrl) {
-                            iframe.src = targetUrl;
-                        }
-                    } else {
-                        iframe.src = "";
-                    }
-                });
-            }, { root: feed, threshold: 0.65 });
-
-            slides.forEach(slide => reelObserver.observe(slide));
-        }
-
-        function closeReelPopup() {
-            if (reelObserver) reelObserver.disconnect();
-            document.querySelectorAll("#reelFeedContainer iframe").forEach(iframe => {
-                iframe.src = "";
-            });
-
-            const modal = document.getElementById("reelPopupModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-
-            const heroVideo = document.getElementById("heroVideo");
-            if (heroVideo && heroVideo.paused) heroVideo.play().catch(() => {});
-        }
-
-        function scrollReelBy(direction) {
-            const feed = document.getElementById("reelFeedContainer");
-            const slideHeight = feed.clientHeight;
-            feed.scrollBy({ top: direction * slideHeight, behavior: "smooth" });
-        }
-
-        function toggleReelMute(idx) {
-            isReelMuted = !isReelMuted;
-            document.querySelectorAll(".reel-mute-btn").forEach(btn => {
-                const icon = btn.querySelector("i");
-                const label = btn.querySelector("span");
-                icon.className = `fa-solid ${isReelMuted ? 'fa-volume-xmark' : 'fa-volume-high'} text-lg`;
-                label.textContent = isReelMuted ? "Muted" : "Sound";
-            });
-
-            const iframe = document.getElementById(`reel-iframe-${idx}`);
-            if (iframe && iframe.contentWindow) {
-                iframe.contentWindow.postMessage(JSON.stringify({
-                    event: "command",
-                    func: isReelMuted ? "mute" : "unMute",
-                    args: ""
-                }), "*");
+                const container = document.getElementById('dynamic-reviews-container');
+                if(container) { container.insertAdjacentHTML('afterbegin', newRevHtml); }
+                
+                setTimeout(() => { closeReviewModal(); }, 3000);
+                
+            } catch(e) {
+                console.error(e);
+                showNotification("Failed to submit review. Try again later.");
+            } finally {
+                submitBtn.disabled = false;
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                btnLoader.classList.remove('flex');
             }
-            showToast(isReelMuted ? "ZEENS Audio Muted" : "ZEENS Audio On");
         }
 
-        function toggleReelLike(btn) {
-            const icon = btn.querySelector("i");
-            const isLiked = icon.classList.toggle("text-rose-500");
-            if (isLiked) showToast("Added to Liked ZEENS!");
+        // ============================================
+        // CHECKOUT & RAZORPAY LOGIC
+        // ============================================
+        function setFormLoading(isLoading) {
+            const btn = document.getElementById('submitBtn'); 
+            const txt = document.getElementById('btnText'); 
+            const ldr = document.getElementById('btnLoader');
+            if(isLoading && btn && txt && ldr) { btn.disabled = true; txt.classList.add('hidden'); ldr.classList.remove('hidden'); ldr.classList.add('flex'); } 
+            else if (btn && txt && ldr) { btn.disabled = false; txt.classList.remove('hidden'); ldr.classList.add('hidden'); ldr.classList.remove('flex');}
         }
 
-        function shareReel(title) {
+        function generateCustomOrderId(fullName, mobile) {
+            let nameParts = fullName.trim().split(' '); 
+            let initials = (nameParts[0] ? nameParts[0][0] : '') + (nameParts[1] ? nameParts[1][0] : '');
+            initials = initials.toUpperCase() || 'XX'; 
+            let phoneStr = mobile.trim(); 
+            let last4 = phoneStr.length >= 4 ? phoneStr.slice(-4) : '0000';
+            let timeCode = Date.now().toString().slice(-5); 
+            return `ORD-${initials}${last4}-${timeCode}`;
+        }
+
+        window.submitOrder = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('chkName').value.trim(); 
+            const phone = document.getElementById('chkPhone').value.trim(); 
+            const email = document.getElementById('chkEmail').value.trim(); 
+            const address = document.getElementById('chkAddress').value.trim(); 
+            
+            if(!name || !phone || !email || !address) { showNotification("Please fill all required fields."); return; }
+            setFormLoading(true);
+
+            if (typeof Razorpay === 'undefined') { 
+                showNotification("Payment Gateway blocked. Please disable your Ad-Blocker and refresh."); 
+                setFormLoading(false); return; 
+            }
+
+            const uniqueOrderId = generateCustomOrderId(name, phone);
+            const productDetails = `Kama-XXX-Gold (Qty: ${currentQty}) | Delivery: Standard`;
+            let totalAmount = finalPayableAmount; // 498 calculation logic used here
+
+            const orderData = { action: 'createOrder', orderId: uniqueOrderId, name: name, phone: phone, email: email, address: address, product: productDetails, qty: `${currentQty}`, amount: totalAmount.toFixed(2), status: "Pending (Payment Initialized)", txnId: "" };
+
             try {
-                const tempInput = document.createElement("input");
-                tempInput.value = window.location.href;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand("copy");
-                document.body.removeChild(tempInput);
-                showToast(`Link copied for "${title}"!`);
-            } catch (e) {
-                showToast(`Shared "${title}"!`);
+                try {
+                    fetch(GOOGLE_SCRIPT_WEB_APP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(orderData) });
+                } catch(err) { console.log("Sheet bg err:", err); }
+
+                var razorpayOptions = {
+                    "key": "rzp_live_T2BkTwTbh69R4C", 
+                    "amount": Math.round(totalAmount * 100),
+                    "currency": "INR", 
+                    "name": "Sukh Healthcare", 
+                    "description": productDetails, 
+                    "image": "sukh.png",
+                    "handler": function (response) {
+                        document.getElementById('displayOrderId').innerText = uniqueOrderId;
+                        closeCheckoutModal();
+                        
+                        const successModal = document.getElementById('successModalOverlay');
+                        if(successModal) { successModal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+                        
+                        if (typeof window.fbq === 'function') { window.fbq('track', 'Purchase', { value: totalAmount, currency: 'INR' }); }
+                        
+                        const updateData = { action: 'updatePayment', orderId: uniqueOrderId, phone: phone, amount: totalAmount.toFixed(2), status: "Completed (Paid)", txnId: response.razorpay_payment_id };
+                        
+                        fetch(GOOGLE_SCRIPT_WEB_APP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(updateData) }).catch(err => console.error("Update fail:", err));
+                        setFormLoading(false);
+                    },
+                    "prefill": { "name": name, "email": email, "contact": phone },
+                    "notes": { "shipping_address": address, "custom_order_id": uniqueOrderId },
+                    "theme": { "color": "#1A362D" },
+                    "modal": { "ondismiss": function() { setFormLoading(false); showNotification("Payment was cancelled. Please try again."); } }
+                };
+                var rzp1 = new Razorpay(razorpayOptions);
+                rzp1.on('payment.failed', function (res){ setFormLoading(false); showNotification("Payment Failed: " + res.error.description); });
+                rzp1.open();
+            } catch (error) { console.error("Error:", error); showNotification("Gateway error. Check connection."); setFormLoading(false); }
+        };
+
+        // ============================================
+        // REVIEWS FETCH LOGIC (Grid Layout Updated)
+        // ============================================
+        let reviewsData = []; 
+        let liveReviews = [];
+        let reviewDisplayLimit = 6;
+        let allReviews = [];
+
+        async function fetchLiveReviews() {
+            try {
+                // Ensure your Google Sheet Apps Script has a doGet function that handles action=getReviews
+                const response = await fetch(GOOGLE_SCRIPT_WEB_APP_URL + "?action=getReviews", { method: "GET" });
+                const text = await response.text(); 
+                try {
+                    const data = JSON.parse(text);
+                    if(data && Array.isArray(data)) {
+                        liveReviews = data.map(r => ({ name: r.name, location: r.location || "India", rating: parseInt(r.rating) || 5, date: r.date ? new Date(r.date).getTime() : Date.now(), text: r.text, isLive: true }));
+                        generateBulkReviewsAndRender();
+                    }
+                } catch(parseErr) { generateBulkReviewsAndRender(); }
+            } catch(e) { generateBulkReviewsAndRender(); }
+        }
+        
+        const initialReviews = [
+            { name: "Rajesh Kumar", location: "Delhi", rating: 5, date: Date.now() - (2 * 86400000), text: "दिनभर एनर्जी लेवल बहुत अच्छा रहता है। असली प्रोडक्ट है।" },
+            { name: "Vikram S.", location: "Pune", rating: 4, date: Date.now() - (5 * 86400000), text: "फास्ट डिलीवरी। 10 दिन से इस्तेमाल कर रहा हूं, स्टैमिना में अच्छा फर्क महसूस हो रहा है।" },
+            { name: "Anil D.", location: "Jaipur", rating: 5, date: Date.now() - (8 * 86400000), text: "पूरी तरह संतुष्ट। ऑफिस के लंबे समय के काम के बाद होने वाले तनाव और थकान को दूर करने में बहुत मदद करता है।" },
+            { name: "Manoj", location: "Lucknow", rating: 5, date: Date.now() - (10 * 86400000), text: "100% शुद्ध आयुर्वेदिक अहसास। कोई साइड इफेक्ट नहीं। मैं दोबारा ऑर्डर करूंगा।" },
+            { name: "Sandeep", location: "Chandigarh", rating: 4, date: Date.now() - (12 * 86400000), text: "प्रोडक्ट अच्छा है लेकिन डिलीवरी में 1 दिन ज्यादा लगा। वैसे क्वालिटी बहुत बढ़िया है।" }
+        ];
+
+        function generateBulkReviewsAndRender() {
+            let combined = [...liveReviews, ...initialReviews]; 
+            const fNames = ["Amit", "Rahul", "Suresh", "Prakash", "Neeraj", "Vikas", "Sanjay", "Deepak", "Sunil", "Pawan", "Gaurav"];
+            const lNames = ["Kumar", "Singh", "Sharma", "Patel", "Verma", "Yadav", "Gupta"];
+            const citiesList = ["Delhi", "Pune", "Jaipur", "Lucknow", "Chandigarh", "Ahmedabad", "Bangalore"];
+            const revTexts = ["अच्छा प्रोडक्ट है।", "बहुत ही शानदार परिणाम।", "इसमें असली जड़ी-बूटियां हैं।", "मेरे शहर में डिलीवरी बहुत तेज थी।", "यह मेरा तीसरा ऑर्डर है।"];
+
+            const nowTs = Date.now(); const dayMs = 24 * 60 * 60 * 1000;
+            for(let i=0; i<30; i++) {
+                let randomDaysAgo = Math.floor(Math.random() * 150) + 31; 
+                let randomVal = Math.random(); let genRating = 5; 
+                if(randomVal > 0.95) genRating = 2; else if(randomVal > 0.88) genRating = 3; else if(randomVal > 0.60) genRating = 4;
+                combined.push({ name: fNames[Math.floor(Math.random()*fNames.length)] + " " + lNames[Math.floor(Math.random()*lNames.length)], location: citiesList[Math.floor(Math.random()*citiesList.length)], rating: genRating, date: nowTs - (randomDaysAgo * dayMs), text: revTexts[Math.floor(Math.random()*revTexts.length)] });
+            }
+            
+            combined.sort((a,b) => b.date - a.date); 
+            allReviews = combined;
+            reviewsData = combined.slice(0, reviewDisplayLimit);
+            
+            document.getElementById('total-reviews-count').innerText = (10409 + liveReviews.length).toLocaleString();
+            renderReviewsList();
+        }
+
+        function renderReviewsList() {
+            const container = document.getElementById('dynamic-reviews-container');
+            if(!container) return; 
+            container.innerHTML = '';
+            
+            const displayList = reviewsData.slice(0, reviewDisplayLimit);
+
+            displayList.forEach(review => {
+                let starsHtml = ''; 
+                for(let i=0; i<5; i++) { 
+                    if(i < review.rating) starsHtml += '<i class="fa-solid fa-star"></i>'; 
+                    else starsHtml += '<i class="fa-regular fa-star" style="color: #ddd;"></i>'; 
+                }
+                
+                const html = `
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-sm flex flex-col justify-between h-full">
+                        <div>
+                            <div class="font-bold text-gray-900 mb-1">Customer Review</div>
+                            <div class="text-yellow-400 text-sm mb-3">${starsHtml}</div>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">"${review.text}"</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-3">
+                            <span class="text-xs font-semibold text-gray-800">${review.name} ${review.location ? `(${review.location})` : ''}</span>
+                            <span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold"><i class="fa-solid fa-check mr-1"></i> Verified</span>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+
+            const seeMoreBtn = document.getElementById('seeMoreReviewsBtn');
+            if(seeMoreBtn) {
+                seeMoreBtn.style.display = (reviewDisplayLimit >= allReviews.length) ? 'none' : 'inline-block';
             }
         }
 
-        // ==================== APP INITIALIZATION ====================
-        let isAppInitialized = false;
-        function initOttApp() {
-            if (isAppInitialized) return;
-            isAppInitialized = true;
-            switchCategoryTab("hots", false);
-            updateSystemClock();
-            setInterval(updateSystemClock, 15000);
-        }
+        document.getElementById('seeMoreReviewsBtn').addEventListener('click', function() {
+            reviewDisplayLimit += 6;
+            if(reviewDisplayLimit > allReviews.length) reviewDisplayLimit = allReviews.length;
+            reviewsData = allReviews.slice(0, reviewDisplayLimit);
+            renderReviewsList();
+        });
 
-        document.addEventListener("DOMContentLoaded", initOttApp);
-        window.addEventListener("load", initOttApp);
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchLiveReviews();
+            startAutoSlide();
+            calculateTotal();
+        });
     </script>
 </body>
 </html>
